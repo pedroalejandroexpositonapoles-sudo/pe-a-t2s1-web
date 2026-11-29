@@ -1,20 +1,13 @@
 // ==========================================
 // CONFIGURACIÓN DE GOOGLE SHEETS (PEÑA T2S1)
 // ==========================================
-const URL_APPS_SCRIPT = "https://script.google.com/macros/s/AKfycby9w-hxfp-dJUEtBwySxeRFo4dUEPW_-U59dMeiOs6GMz8uwFO_0Dr6_5Xamt1OAvE7mg/exec";
+const URL_APPS_SCRIPT = "PEGA_AQUI_TU_URL_NUEVA";
 
-// ⚠️ IMPORTANTE: Cambia este número a medida que avance el torneo:
-// 1 = Cuartos de Final
-// 2 = Repechaje
-// 3 = Finales de Zona
-// 4 = Gran Final
 const ETAPA_ACTUAL = 1; 
 
-// --- DATOS DE LOS EQUIPOS PARA LAS ZONAS ---
 const equiposOccidentales = ["Pinar del Río", "Isla de la Juventud", "Mayabeque", "Artemisa", "Industriales", "Matanzas", "Cienfuegos", "Villa Clara"];
 const equiposOrientales = ["Sancti Spíritus", "Ciego de Ávila", "Camagüey", "Las Tunas", "Holguín", "Granma", "Guantánamo", "Santiago de Cuba"];
 
-// --- LÓGICA DE PESTAÑAS ---
 function cambiarPestana(idPestana, boton) {
     const pestanas = document.querySelectorAll('.tab-content');
     pestanas.forEach(p => p.classList.remove('active'));
@@ -24,7 +17,6 @@ function cambiarPestana(idPestana, boton) {
     boton.classList.add('active');
 }
 
-// --- INICIO ---
 window.onload = function() {
     const nombreGuardado = localStorage.getItem('nombrePenaT2S1');
     const equipoGuardado = localStorage.getItem('equipoPenaT2S1');
@@ -45,30 +37,40 @@ window.onload = function() {
     }
 };
 
-// --- GESTIONAR BLOQUEO DE ETAPAS ---
+// --- GESTIONAR BLOQUEO DE ETAPAS Y BOTONES ---
 function gestionarEtapas() {
     for (let i = 1; i <= 4; i++) {
         const etapaDiv = document.getElementById(`etapa-${i}`);
         if (!etapaDiv) continue;
+
+        const btnEtapa = etapaDiv.querySelector('.btn-etapa');
+
         if (i <= ETAPA_ACTUAL) {
+            // Desbloquear etapa
             etapaDiv.classList.remove('locked-stage');
             const lockMsg = etapaDiv.querySelector('.lock-message');
             if(lockMsg) lockMsg.style.display = 'none';
+            
             etapaDiv.querySelectorAll('input').forEach(inp => inp.disabled = false);
+            if(btnEtapa) btnEtapa.disabled = false;
+            
             const roundBlock = etapaDiv.querySelector('.round-block');
             if(roundBlock) roundBlock.style.opacity = '1';
         } else {
+            // Bloquear etapa
             etapaDiv.classList.add('locked-stage');
             const lockMsg = etapaDiv.querySelector('.lock-message');
             if(lockMsg) lockMsg.style.display = 'block';
+            
             etapaDiv.querySelectorAll('input').forEach(inp => inp.disabled = true);
+            if(btnEtapa) btnEtapa.disabled = true; // Deshabilitar botón
+            
             const roundBlock = etapaDiv.querySelector('.round-block');
             if(roundBlock) roundBlock.style.opacity = '0.5';
         }
     }
 }
 
-// --- GUARDAR PERFIL ---
 function guardarPerfil() {
     const nombre = document.getElementById('userName').value.trim();
     const equipo = document.getElementById('equipoFavorito').value;
@@ -85,7 +87,6 @@ function guardarPerfil() {
     cargarDatosEnVivo();
 }
 
-// --- FUNCIÓN PARA ENVIAR DATOS ---
 function enviarAGoogle(datos) {
     if (URL_APPS_SCRIPT === "") { alert("⚠️ Falta configurar la URL de Google."); return; }
     
@@ -118,7 +119,6 @@ function enviarAGoogle(datos) {
     });
 }
 
-// --- GUARDAR PRONÓSTICOS DE PLAYOFFS ---
 function guardarPronosticosPlayoffs() {
     const nombre = localStorage.getItem('nombrePenaT2S1');
     const equipo = localStorage.getItem('equipoPenaT2S1');
@@ -149,7 +149,6 @@ function guardarPronosticosPlayoffs() {
     enviarAGoogle(datos);
 }
 
-// --- GUARDAR ZONAS ---
 function guardarZonas() {
     const nombre = localStorage.getItem('nombrePenaT2S1');
     const equipo = localStorage.getItem('equipoPenaT2S1');
@@ -171,7 +170,6 @@ function guardarZonas() {
     enviarAGoogle(datos);
 }
 
-// --- GUARDAR BONUS ---
 function guardarBonus() {
     const nombre = localStorage.getItem('nombrePenaT2S1');
     const equipo = localStorage.getItem('equipoPenaT2S1');
@@ -196,7 +194,6 @@ function guardarBonus() {
     enviarAGoogle(datos);
 }
 
-// --- LÓGICA DE ARRASTRAR Y SOLTAR (ZONAS) ---
 function renderizarZonas() {
     const zonaOcc = document.getElementById('zona-occidental');
     const zonaOr = document.getElementById('zona-oriental');
@@ -242,7 +239,6 @@ function getDragAfterElement(container, y) {
     }, { offset: Number.NEGATIVE_INFINITY }).element;
 }
 
-// --- LEER Y DIBUJAR DATOS ---
 function cargarDatosEnVivo() {
     if (URL_APPS_SCRIPT === "") return;
 
@@ -251,7 +247,6 @@ function cargarDatosEnVivo() {
     fetch(URL_PROXY_GET)
     .then(response => response.json())
     .then(data => {
-        // 1. DIBUJAR NOTICIAS
         const contenedorNoticias = document.getElementById('contenedorNoticias');
         const listaNoticias = data.noticias || [];
 
@@ -270,7 +265,6 @@ function cargarDatosEnVivo() {
             });
         }
 
-        // 2. DIBUJAR TABLA (Filtrada)
         const tbody = document.getElementById('leaderboard-body');
         const usuariosReales = data.tabla.filter(user => user.Nombre && user.Nombre !== "");
 
