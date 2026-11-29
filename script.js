@@ -1,7 +1,7 @@
 // ==========================================
-// CONFIGURACIÓN GENERAL
+// CONFIGURACIÓN DE GOOGLE SHEETS (PEÑA T2S1)
 // ==========================================
-const URL_APPS_SCRIPT = "https://script.google.com/macros/s/AKfycbyfjo44kwsYsP6c-sB1LbBHU5lVdvKf6ECw0vW3ofcK1E3E26B7AYwiMP3Ys2a0TsTYfw/exec";
+const URL_APPS_SCRIPT = "https://script.google.com/macros/s/AKfycbwPcuKzg9UugiSjcD3X8-fShu3mvIIpi_1LYPJE7-SGejZ-cIN9_MZ0QqmjZspBMsOzgg/exec";
 
 // ⚠️ IMPORTANTE: Cambia este número a medida que avance el torneo:
 // 1 = Cuartos de Final
@@ -47,23 +47,24 @@ window.onload = function() {
 
 // --- GESTIONAR BLOQUEO DE ETAPAS ---
 function gestionarEtapas() {
-    // Desbloquear la etapa actual
     for (let i = 1; i <= 4; i++) {
         const etapaDiv = document.getElementById(`etapa-${i}`);
+        if (!etapaDiv) continue; // Por si acaso no existe la etapa
+
         if (i <= ETAPA_ACTUAL) {
             etapaDiv.classList.remove('locked-stage');
             const lockMsg = etapaDiv.querySelector('.lock-message');
             if(lockMsg) lockMsg.style.display = 'none';
-            // Habilitar inputs
             etapaDiv.querySelectorAll('input').forEach(inp => inp.disabled = false);
-            etapaDiv.querySelector('.round-block').style.opacity = '1';
+            const roundBlock = etapaDiv.querySelector('.round-block');
+            if(roundBlock) roundBlock.style.opacity = '1';
         } else {
             etapaDiv.classList.add('locked-stage');
             const lockMsg = etapaDiv.querySelector('.lock-message');
             if(lockMsg) lockMsg.style.display = 'block';
-            // Deshabilitar inputs
             etapaDiv.querySelectorAll('input').forEach(inp => inp.disabled = true);
-            etapaDiv.querySelector('.round-block').style.opacity = '0.5';
+            const roundBlock = etapaDiv.querySelector('.round-block');
+            if(roundBlock) roundBlock.style.opacity = '0.5';
         }
     }
 }
@@ -85,7 +86,7 @@ function guardarPerfil() {
     cargarDatosEnVivo();
 }
 
-// --- FUNCIÓN PARA ENVIAR DATOS ---
+// --- FUNCIÓN PARA ENVIAR DATOS (CON PROXY ALLORIGINS) ---
 function enviarAGoogle(datos) {
     if (URL_APPS_SCRIPT === "") { alert("⚠️ Falta configurar la URL de Google."); return; }
     
@@ -118,13 +119,12 @@ function enviarAGoogle(datos) {
     });
 }
 
-// --- GUARDAR PRONÓSTICOS DE PLAYOFFS (Solo envía lo que esté activo) ---
+// --- GUARDAR PRONÓSTICOS DE PLAYOFFS ---
 function guardarPronosticosPlayoffs() {
     const nombre = localStorage.getItem('nombrePenaT2S1');
     const equipo = localStorage.getItem('equipoPenaT2S1');
     if (!nombre) { alert("Primero guarda tu nombre en la pestaña de Inicio."); return; }
 
-    // Recogemos valores (si están deshabilitados, saldrán vacíos o con su valor por defecto)
     const datos = {
         nombre: nombre, equipo: equipo || "Sin equipo", tipo: "Playoffs",
         occ_1_2: document.getElementById('occ_1_vs_2').value || "-",
@@ -244,7 +244,7 @@ function getDragAfterElement(container, y) {
     }, { offset: Number.NEGATIVE_INFINITY }).element;
 }
 
-// --- LEER Y DIBUJAR DATOS ---
+// --- LEER Y DIBUJAR DATOS (CON PROXY ALLORIGINS) ---
 function cargarDatosEnVivo() {
     if (URL_APPS_SCRIPT === "") return;
 
