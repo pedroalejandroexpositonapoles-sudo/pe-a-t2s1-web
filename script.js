@@ -1,7 +1,14 @@
 // ==========================================
-// CONFIGURACIÓN DE GOOGLE SHEETS (PEÑA T2S1)
+// CONFIGURACIÓN GENERAL
 // ==========================================
-const URL_APPS_SCRIPT = "PEGA_AQUI_TU_URL_NUEVA_DE_GOOGLE";
+const URL_APPS_SCRIPT = "https://script.google.com/macros/s/AKfycbyfjo44kwsYsP6c-sB1LbBHU5lVdvKf6ECw0vW3ofcK1E3E26B7AYwiMP3Ys2a0TsTYfw/exec";
+
+// ⚠️ IMPORTANTE: Cambia este número a medida que avance el torneo:
+// 1 = Cuartos de Final
+// 2 = Repechaje
+// 3 = Finales de Zona
+// 4 = Gran Final
+const ETAPA_ACTUAL = 1; 
 
 // --- DATOS DE LOS EQUIPOS PARA LAS ZONAS ---
 const equiposOccidentales = ["Pinar del Río", "Isla de la Juventud", "Mayabeque", "Artemisa", "Industriales", "Matanzas", "Cienfuegos", "Villa Clara"];
@@ -30,12 +37,36 @@ window.onload = function() {
     
     renderizarZonas();
     cargarDatosEnVivo();
+    gestionarEtapas();
 
     const btnGuardar = document.getElementById('btnGuardarPerfil');
     if (btnGuardar) {
         btnGuardar.addEventListener('click', guardarPerfil);
     }
 };
+
+// --- GESTIONAR BLOQUEO DE ETAPAS ---
+function gestionarEtapas() {
+    // Desbloquear la etapa actual
+    for (let i = 1; i <= 4; i++) {
+        const etapaDiv = document.getElementById(`etapa-${i}`);
+        if (i <= ETAPA_ACTUAL) {
+            etapaDiv.classList.remove('locked-stage');
+            const lockMsg = etapaDiv.querySelector('.lock-message');
+            if(lockMsg) lockMsg.style.display = 'none';
+            // Habilitar inputs
+            etapaDiv.querySelectorAll('input').forEach(inp => inp.disabled = false);
+            etapaDiv.querySelector('.round-block').style.opacity = '1';
+        } else {
+            etapaDiv.classList.add('locked-stage');
+            const lockMsg = etapaDiv.querySelector('.lock-message');
+            if(lockMsg) lockMsg.style.display = 'block';
+            // Deshabilitar inputs
+            etapaDiv.querySelectorAll('input').forEach(inp => inp.disabled = true);
+            etapaDiv.querySelector('.round-block').style.opacity = '0.5';
+        }
+    }
+}
 
 // --- GUARDAR PERFIL ---
 function guardarPerfil() {
@@ -54,11 +85,11 @@ function guardarPerfil() {
     cargarDatosEnVivo();
 }
 
-// --- FUNCIÓN PARA ENVIAR DATOS (CON PROXY CODETABS) ---
+// --- FUNCIÓN PARA ENVIAR DATOS ---
 function enviarAGoogle(datos) {
     if (URL_APPS_SCRIPT === "") { alert("⚠️ Falta configurar la URL de Google."); return; }
     
-    const URL_PROXY = "https://api.codetabs.com/v1/proxy?quest=" + encodeURIComponent(URL_APPS_SCRIPT);
+    const URL_PROXY = "https://api.allorigins.win/raw?url=" + encodeURIComponent(URL_APPS_SCRIPT);
 
     fetch(URL_PROXY, {
         method: 'POST',
@@ -87,25 +118,36 @@ function enviarAGoogle(datos) {
     });
 }
 
-// --- GUARDAR PRONÓSTICOS DE PLAYOFFS ---
+// --- GUARDAR PRONÓSTICOS DE PLAYOFFS (Solo envía lo que esté activo) ---
 function guardarPronosticosPlayoffs() {
     const nombre = localStorage.getItem('nombrePenaT2S1');
     const equipo = localStorage.getItem('equipoPenaT2S1');
     if (!nombre) { alert("Primero guarda tu nombre en la pestaña de Inicio."); return; }
 
+    // Recogemos valores (si están deshabilitados, saldrán vacíos o con su valor por defecto)
     const datos = {
         nombre: nombre, equipo: equipo || "Sin equipo", tipo: "Playoffs",
-        occ_1_2: `${document.getElementById('occ_1_vs_2').value}-${document.getElementById('occ_2_vs_1').value}`,
-        occ_3_4: `${document.getElementById('occ_3_vs_4').value}-${document.getElementById('occ_4_vs_3').value}`,
-        occ_repe: `${document.getElementById('occ_repechaje_a').value}-${document.getElementById('occ_repechaje_b').value}`,
-        occ_final: `${document.getElementById('occ_final_a').value}-${document.getElementById('occ_final_b').value}`,
-        or_1_2: `${document.getElementById('or_1_vs_2').value}-${document.getElementById('or_2_vs_1').value}`,
-        or_3_4: `${document.getElementById('or_3_vs_4').value}-${document.getElementById('or_4_vs_3').value}`,
-        or_repe: `${document.getElementById('or_repechaje_a').value}-${document.getElementById('or_repechaje_b').value}`,
-        or_final: `${document.getElementById('or_final_a').value}-${document.getElementById('or_final_b').value}`,
-        gran_final: `${document.getElementById('nacional_occ').value}-${document.getElementById('nacional_or').value}`,
+        occ_1_2: document.getElementById('occ_1_vs_2').value || "-",
+        occ_2_vs_1: document.getElementById('occ_2_vs_1').value || "-",
+        occ_3_4: document.getElementById('occ_3_vs_4').value || "-",
+        occ_4_vs_3: document.getElementById('occ_4_vs_3').value || "-",
+        or_1_2: document.getElementById('or_1_vs_2').value || "-",
+        or_2_vs_1: document.getElementById('or_2_vs_1').value || "-",
+        or_3_4: document.getElementById('or_3_vs_4').value || "-",
+        or_4_vs_3: document.getElementById('or_4_vs_3').value || "-",
+        occ_repechaje_a: document.getElementById('occ_repechaje_a').value || "-",
+        occ_repechaje_b: document.getElementById('occ_repechaje_b').value || "-",
+        or_repechaje_a: document.getElementById('or_repechaje_a').value || "-",
+        or_repechaje_b: document.getElementById('or_repechaje_b').value || "-",
+        occ_final_a: document.getElementById('occ_final_a').value || "-",
+        occ_final_b: document.getElementById('occ_final_b').value || "-",
+        or_final_a: document.getElementById('or_final_a').value || "-",
+        or_final_b: document.getElementById('or_final_b').value || "-",
+        nacional_occ: document.getElementById('nacional_occ').value || "-",
+        nacional_or: document.getElementById('nacional_or').value || "-",
         zona_occ: "-", zona_or: "-", campeon: "-", subcampeon: "-"
     };
+    
     enviarAGoogle(datos);
 }
 
@@ -120,9 +162,12 @@ function guardarZonas() {
 
     const datos = {
         nombre: nombre, equipo: equipo || "Sin equipo", tipo: "Zonas",
-        occ_1_2: "-", occ_3_4: "-", occ_repe: "-", occ_final: "-",
-        or_1_2: "-", or_3_4: "-", or_repe: "-", or_final: "-",
-        gran_final: "-", zona_occ: ordenOcc, zona_or: ordenOr,
+        occ_1_2: "-", occ_2_vs_1: "-", occ_3_4: "-", occ_4_vs_3: "-",
+        or_1_2: "-", or_2_vs_1: "-", or_3_4: "-", or_4_vs_3: "-",
+        occ_repechaje_a: "-", occ_repechaje_b: "-", or_repechaje_a: "-", or_repechaje_b: "-",
+        occ_final_a: "-", occ_final_b: "-", or_final_a: "-", or_final_b: "-",
+        nacional_occ: "-", nacional_or: "-",
+        zona_occ: ordenOcc, zona_or: ordenOr,
         campeon: "-", subcampeon: "-"
     };
     enviarAGoogle(datos);
@@ -142,9 +187,12 @@ function guardarBonus() {
 
     const datos = {
         nombre: nombre, equipo: equipo || "Sin equipo", tipo: "Bonus",
-        occ_1_2: "-", occ_3_4: "-", occ_repe: "-", occ_final: "-",
-        or_1_2: "-", or_3_4: "-", or_repe: "-", or_final: "-",
-        gran_final: "-", zona_occ: "-", zona_or: "-",
+        occ_1_2: "-", occ_2_vs_1: "-", occ_3_4: "-", occ_4_vs_3: "-",
+        or_1_2: "-", or_2_vs_1: "-", or_3_4: "-", or_4_vs_3: "-",
+        occ_repechaje_a: "-", occ_repechaje_b: "-", or_repechaje_a: "-", or_repechaje_b: "-",
+        occ_final_a: "-", occ_final_b: "-", or_final_a: "-", or_final_b: "-",
+        nacional_occ: "-", nacional_or: "-",
+        zona_occ: "-", zona_or: "-",
         campeon: campeon, subcampeon: subcampeon
     };
     enviarAGoogle(datos);
@@ -196,11 +244,11 @@ function getDragAfterElement(container, y) {
     }, { offset: Number.NEGATIVE_INFINITY }).element;
 }
 
-// --- LEER Y DIBUJAR DATOS (TABLA Y NOTICIAS CON PROXY) ---
+// --- LEER Y DIBUJAR DATOS ---
 function cargarDatosEnVivo() {
     if (URL_APPS_SCRIPT === "") return;
 
-    const URL_PROXY_GET = "https://api.codetabs.com/v1/proxy?quest=" + encodeURIComponent(URL_APPS_SCRIPT);
+    const URL_PROXY_GET = "https://api.allorigins.win/raw?url=" + encodeURIComponent(URL_APPS_SCRIPT);
 
     fetch(URL_PROXY_GET)
     .then(response => response.json())
@@ -264,6 +312,6 @@ function cargarDatosEnVivo() {
     })
     .catch(error => {
         console.error("Error al cargar datos:", error);
-        document.getElementById('contenedorNoticias').innerHTML = '<p style="color: red;">Error al cargar noticias. Revisa la URL o la hoja de Excel.</p>';
+        document.getElementById('contenedorNoticias').innerHTML = '<p style="color: red;">Error al cargar datos. Revisa la consola (F12).</p>';
     });
 }
