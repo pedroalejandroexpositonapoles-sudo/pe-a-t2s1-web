@@ -3,11 +3,18 @@
 // ==========================================
 const URL_APPS_SCRIPT = "PEGA_AQUI_TU_URL_NUEVA";
 
+// ⚠️ IMPORTANTE: Cambia este número a medida que avance el torneo:
+// 1 = Cuartos de Final
+// 2 = Repechaje
+// 3 = Finales de Zona
+// 4 = Gran Final
 const ETAPA_ACTUAL = 1; 
 
+// --- DATOS DE LOS EQUIPOS PARA LAS ZONAS ---
 const equiposOccidentales = ["Pinar del Río", "Isla de la Juventud", "Mayabeque", "Artemisa", "Industriales", "Matanzas", "Cienfuegos", "Villa Clara"];
 const equiposOrientales = ["Sancti Spíritus", "Ciego de Ávila", "Camagüey", "Las Tunas", "Holguín", "Granma", "Guantánamo", "Santiago de Cuba"];
 
+// --- LÓGICA DE PESTAÑAS ---
 function cambiarPestana(idPestana, boton) {
     const pestanas = document.querySelectorAll('.tab-content');
     pestanas.forEach(p => p.classList.remove('active'));
@@ -17,6 +24,7 @@ function cambiarPestana(idPestana, boton) {
     boton.classList.add('active');
 }
 
+// --- INICIO ---
 window.onload = function() {
     const nombreGuardado = localStorage.getItem('nombrePenaT2S1');
     const equipoGuardado = localStorage.getItem('equipoPenaT2S1');
@@ -63,7 +71,7 @@ function gestionarEtapas() {
             if(lockMsg) lockMsg.style.display = 'block';
             
             etapaDiv.querySelectorAll('input').forEach(inp => inp.disabled = true);
-            if(btnEtapa) btnEtapa.disabled = true; // Deshabilitar botón
+            if(btnEtapa) btnEtapa.disabled = true;
             
             const roundBlock = etapaDiv.querySelector('.round-block');
             if(roundBlock) roundBlock.style.opacity = '0.5';
@@ -71,6 +79,7 @@ function gestionarEtapas() {
     }
 }
 
+// --- GUARDAR PERFIL ---
 function guardarPerfil() {
     const nombre = document.getElementById('userName').value.trim();
     const equipo = document.getElementById('equipoFavorito').value;
@@ -87,8 +96,9 @@ function guardarPerfil() {
     cargarDatosEnVivo();
 }
 
+// --- FUNCIÓN PARA ENVIAR DATOS ---
 function enviarAGoogle(datos) {
-    if (URL_APPS_SCRIPT === "") { alert("⚠️ Falta configurar la URL de Google."); return; }
+    if (URL_APPS_SCRIPT === "PEGA_AQUI_TU_URL_NUEVA" || URL_APPS_SCRIPT === "") { alert("⚠️ Falta configurar la URL de Google."); return; }
     
     const URL_PROXY = "https://api.allorigins.win/raw?url=" + encodeURIComponent(URL_APPS_SCRIPT);
 
@@ -119,6 +129,7 @@ function enviarAGoogle(datos) {
     });
 }
 
+// --- GUARDAR PRONÓSTICOS DE PLAYOFFS ---
 function guardarPronosticosPlayoffs() {
     const nombre = localStorage.getItem('nombrePenaT2S1');
     const equipo = localStorage.getItem('equipoPenaT2S1');
@@ -149,6 +160,7 @@ function guardarPronosticosPlayoffs() {
     enviarAGoogle(datos);
 }
 
+// --- GUARDAR ZONAS ---
 function guardarZonas() {
     const nombre = localStorage.getItem('nombrePenaT2S1');
     const equipo = localStorage.getItem('equipoPenaT2S1');
@@ -170,6 +182,7 @@ function guardarZonas() {
     enviarAGoogle(datos);
 }
 
+// --- GUARDAR BONUS ---
 function guardarBonus() {
     const nombre = localStorage.getItem('nombrePenaT2S1');
     const equipo = localStorage.getItem('equipoPenaT2S1');
@@ -194,6 +207,7 @@ function guardarBonus() {
     enviarAGoogle(datos);
 }
 
+// --- LÓGICA DE ARRASTRAR Y SOLTAR (ZONAS) ---
 function renderizarZonas() {
     const zonaOcc = document.getElementById('zona-occidental');
     const zonaOr = document.getElementById('zona-oriental');
@@ -239,14 +253,16 @@ function getDragAfterElement(container, y) {
     }, { offset: Number.NEGATIVE_INFINITY }).element;
 }
 
+// --- LEER Y DIBUJAR DATOS ---
 function cargarDatosEnVivo() {
-    if (URL_APPS_SCRIPT === "") return;
+    if (URL_APPS_SCRIPT === "PEGA_AQUI_TU_URL_NUEVA" || URL_APPS_SCRIPT === "") return;
 
     const URL_PROXY_GET = "https://api.allorigins.win/raw?url=" + encodeURIComponent(URL_APPS_SCRIPT);
 
     fetch(URL_PROXY_GET)
     .then(response => response.json())
     .then(data => {
+        // 1. DIBUJAR NOTICIAS
         const contenedorNoticias = document.getElementById('contenedorNoticias');
         const listaNoticias = data.noticias || [];
 
@@ -265,6 +281,7 @@ function cargarDatosEnVivo() {
             });
         }
 
+        // 2. DIBUJAR TABLA CON MEDALLAS
         const tbody = document.getElementById('leaderboard-body');
         const usuariosReales = data.tabla.filter(user => user.Nombre && user.Nombre !== "");
 
