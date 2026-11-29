@@ -103,6 +103,7 @@
                         
                         <div class="round-block">
                             <div class="round-subtitle">Zona Occidental</div>
+                            <!-- Pinar vs Industriales -->
                             <div class="match">
                                 <div class="team">
                                     <span class="team-name"><img src="logopinardelrio.jpeg" class="mini-logo"> Pinar del Río</span>
@@ -114,15 +115,23 @@
                                     <input type="number" min="0" max="2" class="victory-input" id="occ_2_vs_1">
                                 </div>
                             </div>
+                            <!-- Cienfuegos vs Mayabeque -->
                             <div class="match">
-                                <div class="team"><span class="team-name">3ro Occ</span><input type="number" min="0" max="2" class="victory-input" id="occ_3_vs_4"></div>
+                                <div class="team">
+                                    <span class="team-name"><img src="logocienfuegos.jpeg" class="mini-logo"> Cienfuegos</span>
+                                    <input type="number" min="0" max="2" class="victory-input" id="occ_3_vs_4">
+                                </div>
                                 <span class="vs">vs</span>
-                                <div class="team"><span class="team-name">4to Occ</span><input type="number" min="0" max="2" class="victory-input" id="occ_4_vs_3"></div>
+                                <div class="team">
+                                    <span class="team-name"><img src="logomayabeque.jpeg" class="mini-logo"> Mayabeque</span>
+                                    <input type="number" min="0" max="2" class="victory-input" id="occ_4_vs_3">
+                                </div>
                             </div>
                         </div>
 
                         <div class="round-block" style="margin-top: 10px;">
                             <div class="round-subtitle">Zona Oriental</div>
+                            <!-- Las Tunas vs Granma -->
                             <div class="match">
                                 <div class="team">
                                     <span class="team-name"><img src="logolastunas.jpeg" class="mini-logo"> Las Tunas</span>
@@ -130,21 +139,28 @@
                                 </div>
                                 <span class="vs">vs</span>
                                 <div class="team">
-                                    <span class="team-name"><img src="logosantiagodecuba.jpeg" class="mini-logo"> Santiago</span>
+                                    <span class="team-name"><img src="logogranma.jpeg" class="mini-logo"> Granma</span>
                                     <input type="number" min="0" max="2" class="victory-input" id="or_2_vs_1">
                                 </div>
                             </div>
+                            <!-- Holguín vs Ciego de Ávila -->
                             <div class="match">
-                                <div class="team"><span class="team-name">3ro Or</span><input type="number" min="0" max="2" class="victory-input" id="or_3_vs_4"></div>
+                                <div class="team">
+                                    <span class="team-name"><img src="logoholguin.jpeg" class="mini-logo"> Holguín</span>
+                                    <input type="number" min="0" max="2" class="victory-input" id="or_3_vs_4">
+                                </div>
                                 <span class="vs">vs</span>
-                                <div class="team"><span class="team-name">4to Or</span><input type="number" min="0" max="2" class="victory-input" id="or_4_vs_3"></div>
+                                <div class="team">
+                                    <span class="team-name"><img src="logociegodeavila.jpeg" class="mini-logo"> Ciego de Ávila</span>
+                                    <input type="number" min="0" max="2" class="victory-input" id="or_4_vs_3">
+                                </div>
                             </div>
                         </div>
                         
                         <button class="btn btn-accent btn-etapa" onclick="guardarPronosticosPlayoffs()" style="width: 100%; margin-top: 1rem;">Guardar Etapa 1</button>
                     </div>
 
-                    <!-- ETAPA 2: REPECHAJE -->
+                    <!-- ETAPA 2: REPECHAJE (Bloqueada) -->
                     <div class="stage-container locked-stage" id="etapa-2">
                         <div class="round-title" style="background: #f39c12;">Etapa 2: Repechaje</div>
                         <div class="lock-message">⏳ Se habilitará cuando termine la Etapa 1</div>
@@ -166,7 +182,7 @@
                         <button class="btn btn-accent btn-etapa" onclick="guardarPronosticosPlayoffs()" style="width: 100%; margin-top: 1rem;" disabled>Guardar Etapa 2</button>
                     </div>
 
-                    <!-- ETAPA 3: FINALES DE ZONA -->
+                    <!-- ETAPA 3: FINALES DE ZONA (Bloqueada) -->
                     <div class="stage-container locked-stage" id="etapa-3">
                         <div class="round-title" style="background: #8e44ad;">Etapa 3: Finales de Zona</div>
                         <div class="lock-message">⏳ Se habilitará cuando termine la Etapa 2</div>
@@ -186,7 +202,7 @@
                         <button class="btn btn-accent btn-etapa" onclick="guardarPronosticosPlayoffs()" style="width: 100%; margin-top: 1rem;" disabled>Guardar Etapa 3</button>
                     </div>
 
-                    <!-- ETAPA 4: GRAN FINAL -->
+                    <!-- ETAPA 4: GRAN FINAL (Bloqueada) -->
                     <div class="stage-container locked-stage" id="etapa-4">
                         <div class="round-title" style="background: var(--rojo-vibrante);">Etapa 4: Gran Final Nacional (A ganar 4)</div>
                         <div class="lock-message">⏳ Se habilitará cuando termine la Etapa 3</div>
@@ -330,6 +346,7 @@
                 <img src="logolastunas.jpeg" alt="Las Tunas" class="team-logo" title="Las Tunas">
                 <img src="logoholguin.jpeg" alt="Holguín" class="team-logo" title="Holguín">
                 <img src="logogranma.jpeg" alt="Granma" class="team-logo" title="Granma">
+                <!-- Aquí está el arreglo del logo de Guantánamo -->
                 <img src="logoguantanamo.jpeg" alt="Guantánamo" class="team-logo" title="Guantánamo">
                 <img src="logosantiagodecuba.jpeg" alt="Santiago de Cuba" class="team-logo" title="Santiago de Cuba">
             </div>
