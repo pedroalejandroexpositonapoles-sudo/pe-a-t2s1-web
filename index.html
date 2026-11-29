@@ -8,7 +8,6 @@
 </head>
 <body>
 
-    <!-- ENCABEZADO CON EL LOGO -->
     <header class="main-header">
         <div class="header-content">
             <img src="logo.jpeg" alt="Logo Peña T2S1" class="logo-img">
@@ -19,7 +18,6 @@
         </div>
     </header>
 
-    <!-- MENÚ SUPERIOR (Pestañas) -->
     <nav class="app-nav">
         <button class="nav-btn active" onclick="cambiarPestana('inicio', this)">Inicio</button>
         <button class="nav-btn" onclick="cambiarPestana('playoffs', this)">Playoffs</button>
@@ -29,7 +27,6 @@
         <button class="nav-btn" onclick="cambiarPestana('historial', this)">Historial</button>
     </nav>
 
-    <!-- CONTENEDOR PRINCIPAL DE 3 COLUMNAS -->
     <div class="layout-grid">
         
         <!-- COLUMNA IZQUIERDA: OCCIDENTE -->
@@ -47,7 +44,6 @@
             </div>
         </aside>
 
-        <!-- COLUMNA CENTRAL (LAS PESTAÑAS) -->
         <main class="main-content">
             
             <!-- PESTAÑA 1: INICIO -->
@@ -101,129 +97,103 @@
                         <h2>Pronósticos de Playoffs</h2>
                         <span class="badge" style="display: flex; align-items: center; gap: 5px;">Playoffs <img src="https://upload.wikimedia.org/wikipedia/commons/b/bd/Flag_of_Cuba.svg" alt="Cuba" style="width: 20px; height: 12px; border-radius: 2px;"></span>
                     </div>
-                    <p class="instruction">Escribe cuántas victorias crees que tendrá el ganador. <strong>Zonas:</strong> a ganar 2. <strong>Final:</strong> a ganar 4.</p>
+                    <p class="instruction">Escribe cuántas victorias crees que tendrá el ganador. Las etapas se irán desbloqueando a medida que avance el torneo.</p>
                     
-                    <div class="round-block">
-                        <div class="round-title">Zona Occidental</div>
-                        <div class="match">
-                            <div class="team">
-                                <span class="team-name"><img src="logopinardelrio.jpeg" class="mini-logo"> Pinar del Río</span>
-                                <input type="number" min="0" max="2" class="victory-input" id="occ_1_vs_2">
-                            </div>
-                            <span class="vs">vs</span>
-                            <div class="team">
-                                <span class="team-name"><img src="logovillaclara.jpeg" class="mini-logo"> Villa Clara</span>
-                                <input type="number" min="0" max="2" class="victory-input" id="occ_2_vs_1">
-                            </div>
-                        </div>
-                        <p class="note-small">Ganador pasa a la Final. Perdedor al Repechaje.</p>
+                    <!-- ETAPA 1: CRUCES INICIALES -->
+                    <div class="stage-container" id="etapa-1">
+                        <div class="round-title" style="background: #2e7d32;">Etapa 1: Cuartos de Final</div>
                         
-                        <div class="match">
-                            <div class="team">
-                                <span class="team-name"><img src="logomatanzas.jpeg" class="mini-logo"> Matanzas</span>
-                                <input type="number" min="0" max="2" class="victory-input" id="occ_3_vs_4">
+                        <div class="round-block">
+                            <div class="round-subtitle">Zona Occidental</div>
+                            <div class="match">
+                                <div class="team">
+                                    <span class="team-name"><img src="logopinardelrio.jpeg" class="mini-logo"> Pinar del Río</span>
+                                    <input type="number" min="0" max="2" class="victory-input" id="occ_1_vs_2">
+                                </div>
+                                <span class="vs">vs</span>
+                                <div class="team">
+                                    <span class="team-name"><img src="logoindustriales.jpeg" class="mini-logo"> Industriales</span>
+                                    <input type="number" min="0" max="2" class="victory-input" id="occ_2_vs_1">
+                                </div>
                             </div>
-                            <span class="vs">vs</span>
-                            <div class="team">
-                                <span class="team-name"><img src="logoindustriales.jpeg" class="mini-logo"> Industriales</span>
-                                <input type="number" min="0" max="2" class="victory-input" id="occ_4_vs_3">
+                            <div class="match">
+                                <div class="team"><span class="team-name">3ro Occ</span><input type="number" min="0" max="2" class="victory-input" id="occ_3_vs_4"></div>
+                                <span class="vs">vs</span>
+                                <div class="team"><span class="team-name">4to Occ</span><input type="number" min="0" max="2" class="victory-input" id="occ_4_vs_3"></div>
                             </div>
                         </div>
-                        <p class="note-small">Perdedor eliminado. Ganador al Repechaje.</p>
 
-                        <div class="match">
-                            <div class="team">
-                                <span class="team-name">Perdedor 1-2</span>
-                                <input type="number" min="0" max="2" class="victory-input" id="occ_repechaje_a">
+                        <div class="round-block" style="margin-top: 10px;">
+                            <div class="round-subtitle">Zona Oriental</div>
+                            <div class="match">
+                                <div class="team">
+                                    <span class="team-name"><img src="logolastunas.jpeg" class="mini-logo"> Las Tunas</span>
+                                    <input type="number" min="0" max="2" class="victory-input" id="or_1_vs_2">
+                                </div>
+                                <span class="vs">vs</span>
+                                <div class="team">
+                                    <span class="team-name"><img src="logosantiagodecuba.jpeg" class="mini-logo"> Santiago</span>
+                                    <input type="number" min="0" max="2" class="victory-input" id="or_2_vs_1">
+                                </div>
                             </div>
-                            <span class="vs">vs</span>
-                            <div class="team">
-                                <span class="team-name">Ganador 3-4</span>
-                                <input type="number" min="0" max="2" class="victory-input" id="occ_repechaje_b">
-                            </div>
-                        </div>
-                        <p class="note-small">Repechaje: El que gane avanza a la Final.</p>
-
-                        <div class="match final-match">
-                            <div class="team">
-                                <span class="team-name">Ganador 1-2</span>
-                                <input type="number" min="0" max="2" class="victory-input" id="occ_final_a">
-                            </div>
-                            <span class="vs">vs</span>
-                            <div class="team">
-                                <span class="team-name">Ganador Repechaje</span>
-                                <input type="number" min="0" max="2" class="victory-input" id="occ_final_b">
+                            <div class="match">
+                                <div class="team"><span class="team-name">3ro Or</span><input type="number" min="0" max="2" class="victory-input" id="or_3_vs_4"></div>
+                                <span class="vs">vs</span>
+                                <div class="team"><span class="team-name">4to Or</span><input type="number" min="0" max="2" class="victory-input" id="or_4_vs_3"></div>
                             </div>
                         </div>
-                        <p class="note-small">Final de Zona Occidental.</p>
                     </div>
 
-                    <div class="round-block" style="margin-top: 1.5rem;">
-                        <div class="round-title">Zona Oriental</div>
-                        <div class="match">
-                            <div class="team">
-                                <span class="team-name"><img src="logolastunas.jpeg" class="mini-logo"> Las Tunas</span>
-                                <input type="number" min="0" max="2" class="victory-input" id="or_1_vs_2">
-                            </div>
-                            <span class="vs">vs</span>
-                            <div class="team">
-                                <span class="team-name"><img src="logosantiagodecuba.jpeg" class="mini-logo"> Santiago</span>
-                                <input type="number" min="0" max="2" class="victory-input" id="or_2_vs_1">
-                            </div>
-                        </div>
-                        <p class="note-small">Ganador pasa a la Final. Perdedor al Repechaje.</p>
+                    <!-- ETAPA 2: REPECHAJE -->
+                    <div class="stage-container locked-stage" id="etapa-2">
+                        <div class="round-title" style="background: #f39c12;">Etapa 2: Repechaje</div>
+                        <div class="lock-message">⏳ Se habilitará cuando termine la Etapa 1</div>
                         
-                        <div class="match">
-                            <div class="team">
-                                <span class="team-name"><img src="logogranma.jpeg" class="mini-logo"> Granma</span>
-                                <input type="number" min="0" max="2" class="victory-input" id="or_3_vs_4">
+                        <div class="round-block" style="opacity: 0.5;">
+                            <div class="round-subtitle">Zona Occidental</div>
+                            <div class="match">
+                                <div class="team"><span class="team-name">Perdedor 1-2</span><input type="number" min="0" max="2" class="victory-input" id="occ_repechaje_a" disabled></div>
+                                <span class="vs">vs</span>
+                                <div class="team"><span class="team-name">Ganador 3-4</span><input type="number" min="0" max="2" class="victory-input" id="occ_repechaje_b" disabled></div>
                             </div>
-                            <span class="vs">vs</span>
-                            <div class="team">
-                                <span class="team-name"><img src="logocamaguey.jpeg" class="mini-logo"> Camagüey</span>
-                                <input type="number" min="0" max="2" class="victory-input" id="or_4_vs_3">
-                            </div>
-                        </div>
-                        <p class="note-small">Perdedor eliminado. Ganador al Repechaje.</p>
-
-                        <div class="match">
-                            <div class="team">
-                                <span class="team-name">Perdedor 1-2</span>
-                                <input type="number" min="0" max="2" class="victory-input" id="or_repechaje_a">
-                            </div>
-                            <span class="vs">vs</span>
-                            <div class="team">
-                                <span class="team-name">Ganador 3-4</span>
-                                <input type="number" min="0" max="2" class="victory-input" id="or_repechaje_b">
+                            <div class="round-subtitle" style="margin-top: 10px;">Zona Oriental</div>
+                            <div class="match">
+                                <div class="team"><span class="team-name">Perdedor 1-2</span><input type="number" min="0" max="2" class="victory-input" id="or_repechaje_a" disabled></div>
+                                <span class="vs">vs</span>
+                                <div class="team"><span class="team-name">Ganador 3-4</span><input type="number" min="0" max="2" class="victory-input" id="or_repechaje_b" disabled></div>
                             </div>
                         </div>
-                        <p class="note-small">Repechaje: El que gane avanza a la Final.</p>
-
-                        <div class="match final-match">
-                            <div class="team">
-                                <span class="team-name">Ganador 1-2</span>
-                                <input type="number" min="0" max="2" class="victory-input" id="or_final_a">
-                            </div>
-                            <span class="vs">vs</span>
-                            <div class="team">
-                                <span class="team-name">Ganador Repechaje</span>
-                                <input type="number" min="0" max="2" class="victory-input" id="or_final_b">
-                            </div>
-                        </div>
-                        <p class="note-small">Final de Zona Oriental.</p>
                     </div>
 
-                    <div class="round-block" style="margin-top: 1.5rem; border: 3px solid var(--rojo-vibrante); background: #fffdf5;">
-                        <div class="round-title" style="background: var(--rojo-vibrante);">Gran Final Nacional (A ganar 4)</div>
-                        <div class="match" style="border:none; background: transparent;">
-                            <div class="team">
-                                <span class="team-name">Campeón Occ</span>
-                                <input type="number" min="0" max="4" class="victory-input" id="nacional_occ">
+                    <!-- ETAPA 3: FINALES DE ZONA -->
+                    <div class="stage-container locked-stage" id="etapa-3">
+                        <div class="round-title" style="background: #8e44ad;">Etapa 3: Finales de Zona</div>
+                        <div class="lock-message">⏳ Se habilitará cuando termine la Etapa 2</div>
+                        
+                        <div class="round-block" style="opacity: 0.5;">
+                            <div class="match">
+                                <div class="team"><span class="team-name">Ganador 1-2 (Occ)</span><input type="number" min="0" max="2" class="victory-input" id="occ_final_a" disabled></div>
+                                <span class="vs">vs</span>
+                                <div class="team"><span class="team-name">Ganador Repechaje (Occ)</span><input type="number" min="0" max="2" class="victory-input" id="occ_final_b" disabled></div>
                             </div>
-                            <span class="vs">vs</span>
-                            <div class="team">
-                                <span class="team-name">Campeón Or</span>
-                                <input type="number" min="0" max="4" class="victory-input" id="nacional_or">
+                            <div class="match" style="margin-top: 10px;">
+                                <div class="team"><span class="team-name">Ganador 1-2 (Or)</span><input type="number" min="0" max="2" class="victory-input" id="or_final_a" disabled></div>
+                                <span class="vs">vs</span>
+                                <div class="team"><span class="team-name">Ganador Repechaje (Or)</span><input type="number" min="0" max="2" class="victory-input" id="or_final_b" disabled></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ETAPA 4: GRAN FINAL -->
+                    <div class="stage-container locked-stage" id="etapa-4">
+                        <div class="round-title" style="background: var(--rojo-vibrante);">Etapa 4: Gran Final Nacional (A ganar 4)</div>
+                        <div class="lock-message">⏳ Se habilitará cuando termine la Etapa 3</div>
+                        
+                        <div class="round-block" style="opacity: 0.5; border: 2px solid var(--rojo-vibrante);">
+                            <div class="match" style="border:none; background: transparent;">
+                                <div class="team"><span class="team-name">Campeón Occ</span><input type="number" min="0" max="4" class="victory-input" id="nacional_occ" disabled></div>
+                                <span class="vs">vs</span>
+                                <div class="team"><span class="team-name">Campeón Or</span><input type="number" min="0" max="4" class="victory-input" id="nacional_or" disabled></div>
                             </div>
                         </div>
                     </div>
