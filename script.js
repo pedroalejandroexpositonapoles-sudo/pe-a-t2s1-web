@@ -1,7 +1,7 @@
 // ==========================================
 // CONFIGURACIÓN DE GOOGLE SHEETS (PEÑA T2S1)
 // ==========================================
-const URL_APPS_SCRIPT = "PEGA_AQUI_TU_URL_NUEVA";
+const URL_APPS_SCRIPT = "https://script.google.com/macros/s/AKfycbyMtw76Iz2KVbcUq2UgtNpCBUxBdxtml2yvVoWSGBHP4pG4Z4iZ301qNwAfhx-GmDE1uQ/exec";
 
 // ⚠️ IMPORTANTE: Cambia este número a medida que avance el torneo:
 // 1 = Cuartos de Final
@@ -54,7 +54,6 @@ function gestionarEtapas() {
         const btnEtapa = etapaDiv.querySelector('.btn-etapa');
 
         if (i <= ETAPA_ACTUAL) {
-            // Desbloquear etapa
             etapaDiv.classList.remove('locked-stage');
             const lockMsg = etapaDiv.querySelector('.lock-message');
             if(lockMsg) lockMsg.style.display = 'none';
@@ -65,7 +64,6 @@ function gestionarEtapas() {
             const roundBlock = etapaDiv.querySelector('.round-block');
             if(roundBlock) roundBlock.style.opacity = '1';
         } else {
-            // Bloquear etapa
             etapaDiv.classList.add('locked-stage');
             const lockMsg = etapaDiv.querySelector('.lock-message');
             if(lockMsg) lockMsg.style.display = 'block';
@@ -98,7 +96,7 @@ function guardarPerfil() {
 
 // --- FUNCIÓN PARA ENVIAR DATOS ---
 function enviarAGoogle(datos) {
-    if (URL_APPS_SCRIPT === "PEGA_AQUI_TU_URL_NUEVA" || URL_APPS_SCRIPT === "") { alert("⚠️ Falta configurar la URL de Google."); return; }
+    if (URL_APPS_SCRIPT === "") { alert("⚠️ Falta configurar la URL de Google."); return; }
     
     const URL_PROXY = "https://api.allorigins.win/raw?url=" + encodeURIComponent(URL_APPS_SCRIPT);
 
@@ -255,7 +253,7 @@ function getDragAfterElement(container, y) {
 
 // --- LEER Y DIBUJAR DATOS ---
 function cargarDatosEnVivo() {
-    if (URL_APPS_SCRIPT === "PEGA_AQUI_TU_URL_NUEVA" || URL_APPS_SCRIPT === "") return;
+    if (URL_APPS_SCRIPT === "") return;
 
     const URL_PROXY_GET = "https://api.allorigins.win/raw?url=" + encodeURIComponent(URL_APPS_SCRIPT);
 
