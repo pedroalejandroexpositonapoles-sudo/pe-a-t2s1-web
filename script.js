@@ -94,11 +94,11 @@ function guardarPerfil() {
     cargarDatosEnVivo();
 }
 
-// --- FUNCIÓN PARA ENVIAR DATOS ---
+// --- FUNCIÓN PARA ENVIAR DATOS (CON PROXY DE CLOUDFLARE) ---
 function enviarAGoogle(datos) {
     if (URL_APPS_SCRIPT === "") { alert("⚠️ Falta configurar la URL de Google."); return; }
     
-    const URL_PROXY = "https://api.allorigins.win/raw?url=" + encodeURIComponent(URL_APPS_SCRIPT);
+    const URL_PROXY = "https://pronosticost2s1-com.pedroalejandroexpositonapoles.workers.dev";
 
     fetch(URL_PROXY, {
         method: 'POST',
@@ -251,16 +251,15 @@ function getDragAfterElement(container, y) {
     }, { offset: Number.NEGATIVE_INFINITY }).element;
 }
 
-// --- LEER Y DIBUJAR DATOS ---
+// --- LEER Y DIBUJAR DATOS (CON PROXY DE CLOUDFLARE) ---
 function cargarDatosEnVivo() {
     if (URL_APPS_SCRIPT === "") return;
 
-    const URL_PROXY_GET = "https://api.allorigins.win/raw?url=" + encodeURIComponent(URL_APPS_SCRIPT);
+    const URL_PROXY_GET = "https://pronosticost2s1-com.pedroalejandroexpositonapoles.workers.dev";
 
     fetch(URL_PROXY_GET)
     .then(response => response.json())
     .then(data => {
-        // 1. DIBUJAR NOTICIAS
         const contenedorNoticias = document.getElementById('contenedorNoticias');
         const listaNoticias = data.noticias || [];
 
@@ -279,7 +278,6 @@ function cargarDatosEnVivo() {
             });
         }
 
-        // 2. DIBUJAR TABLA CON MEDALLAS
         const tbody = document.getElementById('leaderboard-body');
         const usuariosReales = data.tabla.filter(user => user.Nombre && user.Nombre !== "");
 
