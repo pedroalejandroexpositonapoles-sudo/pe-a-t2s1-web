@@ -1,7 +1,7 @@
 // ==========================================
 // CONFIGURACIÓN DE GOOGLE SHEETS (PEÑA T2S1)
 // ==========================================
-const URL_APPS_SCRIPT = "https://script.google.com/macros/s/AKfycbwPcuKzg9UugiSjcD3X8-fShu3mvIIpi_1LYPJE7-SGejZ-cIN9_MZ0QqmjZspBMsOzgg/exec";
+const URL_APPS_SCRIPT = "https://script.google.com/macros/s/AKfycby9w-hxfp-dJUEtBwySxeRFo4dUEPW_-U59dMeiOs6GMz8uwFO_0Dr6_5Xamt1OAvE7mg/exec";
 
 // ⚠️ IMPORTANTE: Cambia este número a medida que avance el torneo:
 // 1 = Cuartos de Final
@@ -49,8 +49,7 @@ window.onload = function() {
 function gestionarEtapas() {
     for (let i = 1; i <= 4; i++) {
         const etapaDiv = document.getElementById(`etapa-${i}`);
-        if (!etapaDiv) continue; // Por si acaso no existe la etapa
-
+        if (!etapaDiv) continue;
         if (i <= ETAPA_ACTUAL) {
             etapaDiv.classList.remove('locked-stage');
             const lockMsg = etapaDiv.querySelector('.lock-message');
@@ -86,7 +85,7 @@ function guardarPerfil() {
     cargarDatosEnVivo();
 }
 
-// --- FUNCIÓN PARA ENVIAR DATOS (CON PROXY ALLORIGINS) ---
+// --- FUNCIÓN PARA ENVIAR DATOS ---
 function enviarAGoogle(datos) {
     if (URL_APPS_SCRIPT === "") { alert("⚠️ Falta configurar la URL de Google."); return; }
     
@@ -147,7 +146,6 @@ function guardarPronosticosPlayoffs() {
         nacional_or: document.getElementById('nacional_or').value || "-",
         zona_occ: "-", zona_or: "-", campeon: "-", subcampeon: "-"
     };
-    
     enviarAGoogle(datos);
 }
 
@@ -244,7 +242,7 @@ function getDragAfterElement(container, y) {
     }, { offset: Number.NEGATIVE_INFINITY }).element;
 }
 
-// --- LEER Y DIBUJAR DATOS (CON PROXY ALLORIGINS) ---
+// --- LEER Y DIBUJAR DATOS ---
 function cargarDatosEnVivo() {
     if (URL_APPS_SCRIPT === "") return;
 
@@ -272,7 +270,7 @@ function cargarDatosEnVivo() {
             });
         }
 
-        // 2. DIBUJAR TABLA CON MEDALLAS
+        // 2. DIBUJAR TABLA (Filtrada)
         const tbody = document.getElementById('leaderboard-body');
         const usuariosReales = data.tabla.filter(user => user.Nombre && user.Nombre !== "");
 
