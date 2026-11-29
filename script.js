@@ -1,7 +1,7 @@
 // ==========================================
 // CONFIGURACIÓN DE GOOGLE SHEETS (PEÑA T2S1)
 // ==========================================
-const URL_APPS_SCRIPT = https://script.google.com/macros/s/AKfycbz3PprFXC56ONoflCkRSpg50139JIt4UAhr1HJHw2u-2_Gj99hEH2-xpeq5MO1uXdbAxw/exec;
+const URL_APPS_SCRIPT = https://script.google.com/macros/s/AKfycby_0Mk8_AQrPRIY24TKhgTVvBPBpbLCf-MjsBJvSrb9lP8kYWkB8olC8l4ikuzz_Ue-DQ/exec;
 
 // ⚠️ IMPORTANTE: Cambia este número a medida que avance el torneo:
 // 1 = Cuartos de Final
