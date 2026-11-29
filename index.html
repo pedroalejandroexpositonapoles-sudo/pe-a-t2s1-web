@@ -29,7 +29,6 @@
 
     <div class="layout-grid">
         
-        <!-- COLUMNA IZQUIERDA: OCCIDENTE -->
         <aside class="sidebar left-sidebar">
             <h3>Occidente</h3>
             <div class="team-logos-grid">
@@ -46,7 +45,6 @@
 
         <main class="main-content">
             
-            <!-- PESTAÑA 1: INICIO -->
             <section id="inicio" class="tab-content active">
                 <div class="card">
                     <h2>Bienvenido a la Peña</h2>
@@ -97,7 +95,7 @@
                         <h2>Pronósticos de Playoffs</h2>
                         <span class="badge" style="display: flex; align-items: center; gap: 5px;">Playoffs <img src="https://upload.wikimedia.org/wikipedia/commons/b/bd/Flag_of_Cuba.svg" alt="Cuba" style="width: 20px; height: 12px; border-radius: 2px;"></span>
                     </div>
-                    <p class="instruction">Escribe cuántas victorias crees que tendrá el ganador. Las etapas se irán desbloqueando a medida que avance el torneo.</p>
+                    <p class="instruction">Escribe cuántas victorias crees que tendrá el ganador y guarda cada etapa.</p>
                     
                     <!-- ETAPA 1: CRUCES INICIALES -->
                     <div class="stage-container" id="etapa-1">
@@ -142,6 +140,8 @@
                                 <div class="team"><span class="team-name">4to Or</span><input type="number" min="0" max="2" class="victory-input" id="or_4_vs_3"></div>
                             </div>
                         </div>
+                        
+                        <button class="btn btn-accent btn-etapa" onclick="guardarPronosticosPlayoffs()" style="width: 100%; margin-top: 1rem;">Guardar Etapa 1</button>
                     </div>
 
                     <!-- ETAPA 2: REPECHAJE -->
@@ -163,6 +163,7 @@
                                 <div class="team"><span class="team-name">Ganador 3-4</span><input type="number" min="0" max="2" class="victory-input" id="or_repechaje_b" disabled></div>
                             </div>
                         </div>
+                        <button class="btn btn-accent btn-etapa" onclick="guardarPronosticosPlayoffs()" style="width: 100%; margin-top: 1rem;" disabled>Guardar Etapa 2</button>
                     </div>
 
                     <!-- ETAPA 3: FINALES DE ZONA -->
@@ -182,6 +183,7 @@
                                 <div class="team"><span class="team-name">Ganador Repechaje (Or)</span><input type="number" min="0" max="2" class="victory-input" id="or_final_b" disabled></div>
                             </div>
                         </div>
+                        <button class="btn btn-accent btn-etapa" onclick="guardarPronosticosPlayoffs()" style="width: 100%; margin-top: 1rem;" disabled>Guardar Etapa 3</button>
                     </div>
 
                     <!-- ETAPA 4: GRAN FINAL -->
@@ -196,13 +198,12 @@
                                 <div class="team"><span class="team-name">Campeón Or</span><input type="number" min="0" max="4" class="victory-input" id="nacional_or" disabled></div>
                             </div>
                         </div>
+                        <button class="btn btn-accent btn-etapa" onclick="guardarPronosticosPlayoffs()" style="width: 100%; margin-top: 1rem;" disabled>Guardar Etapa 4</button>
                     </div>
 
-                    <button class="btn btn-accent" onclick="guardarPronosticosPlayoffs()" style="width: 100%; margin-top: 1.5rem; padding: 15px; font-size: 1.1rem;">Guardar Playoffs</button>
                 </div>
             </section>
 
-            <!-- PESTAÑA 3: ZONAS -->
             <section id="zonas" class="tab-content">
                 <div class="card">
                     <h2>Orden de las Zonas</h2>
@@ -223,7 +224,6 @@
                 </div>
             </section>
 
-            <!-- PESTAÑA 4: BONUS -->
             <section id="bonus" class="tab-content">
                 <div class="card">
                     <div class="card-header">
@@ -283,7 +283,6 @@
                 </div>
             </section>
 
-            <!-- PESTAÑA 5: TABLA -->
             <section id="tabla" class="tab-content">
                 <div class="card">
                     <div class="card-header">
@@ -313,7 +312,6 @@
                 </div>
             </section>
 
-            <!-- PESTAÑA 6: HISTORIAL -->
             <section id="historial" class="tab-content">
                 <div class="card">
                     <h2>Historial de Torneos</h2>
@@ -323,7 +321,6 @@
 
         </main>
 
-        <!-- COLUMNA DERECHA: ORIENTE -->
         <aside class="sidebar right-sidebar">
             <h3>Oriente</h3>
             <div class="team-logos-grid">
