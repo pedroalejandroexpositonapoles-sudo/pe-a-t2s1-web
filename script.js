@@ -1,21 +1,13 @@
 // ==========================================
-// CONFIGURACIÓN DE GOOGLE SHEETS (PEÑA T2S1)
+// CONFIGURACIÓN DIRECTA (SIN WORKER)
 // ==========================================
 const URL_APPS_SCRIPT = "https://script.google.com/macros/s/AKfycbwxnY5WZQyGmZjCfmJStJ83nCZxSqiIfLUjMxL1MSNCOY4-BXWVFigE-_-Rpq1bbtwVdg/exec";
-const URL_WORKER = "https://pronosticost2s1-com.pedroalejandroexpositonapoles.workers.dev"; 
 
-// ⚠️ IMPORTANTE: Cambia este número a medida que avance el torneo:
-// 1 = Cuartos de Final
-// 2 = Repechaje
-// 3 = Finales de Zona
-// 4 = Gran Final
 const ETAPA_ACTUAL = 1; 
 
-// --- DATOS DE LOS EQUIPOS PARA LAS ZONAS ---
 const equiposOccidentales = ["Pinar del Río", "Isla de la Juventud", "Mayabeque", "Artemisa", "Industriales", "Matanzas", "Cienfuegos", "Villa Clara"];
 const equiposOrientales = ["Sancti Spíritus", "Ciego de Ávila", "Camagüey", "Las Tunas", "Holguín", "Granma", "Guantánamo", "Santiago de Cuba"];
 
-// --- LÓGICA DE PESTAÑAS ---
 function cambiarPestana(idPestana, boton) {
     const pestanas = document.querySelectorAll('.tab-content');
     pestanas.forEach(p => p.classList.remove('active'));
@@ -25,7 +17,6 @@ function cambiarPestana(idPestana, boton) {
     boton.classList.add('active');
 }
 
-// --- INICIO ---
 window.onload = function() {
     const nombreGuardado = localStorage.getItem('nombrePenaT2S1');
     const equipoGuardado = localStorage.getItem('equipoPenaT2S1');
@@ -46,7 +37,6 @@ window.onload = function() {
     }
 };
 
-// --- GESTIONAR BLOQUEO DE ETAPAS Y BOTONES ---
 function gestionarEtapas() {
     for (let i = 1; i <= 4; i++) {
         const etapaDiv = document.getElementById(`etapa-${i}`);
@@ -72,7 +62,6 @@ function gestionarEtapas() {
     }
 }
 
-// --- GUARDAR PERFIL ---
 function guardarPerfil() {
     const nombre = document.getElementById('userName').value.trim();
     const equipo = document.getElementById('equipoFavorito').value;
@@ -85,11 +74,11 @@ function guardarPerfil() {
     cargarDatosEnVivo();
 }
 
-// --- FUNCIÓN PARA ENVIAR DATOS (VÍA WORKER) ---
+// --- ENVIAR DATOS DIRECTO A GOOGLE (SIN PROXY) ---
 function enviarAGoogle(datos) {
     if (URL_APPS_SCRIPT === "") { alert("⚠️ Falta configurar la URL de Google."); return; }
     
-    fetch(URL_WORKER, {
+    fetch(URL_APPS_SCRIPT, {
         method: 'POST',
         headers: { 'Content-Type': 'text/plain' },
         body: JSON.stringify(datos)
@@ -99,14 +88,13 @@ function enviarAGoogle(datos) {
         try {
             const res = JSON.parse(text);
             if (res.result === "success") {
-                alert("¡Guardado exitosamente en la nube!");
+                alert("¡Guardado exitosamente!");
                 cargarDatosEnVivo();
             } else {
                 alert("Hubo un error al guardar.");
-                console.error(res);
             }
         } catch(e) {
-            alert("¡Guardado exitosamente en la nube!");
+            alert("¡Guardado exitosamente!");
             cargarDatosEnVivo();
         }
     })
@@ -116,11 +104,10 @@ function enviarAGoogle(datos) {
     });
 }
 
-// --- GUARDAR PRONÓSTICOS DE PLAYOFFS ---
 function guardarPronosticosPlayoffs() {
     const nombre = localStorage.getItem('nombrePenaT2S1');
     const equipo = localStorage.getItem('equipoPenaT2S1');
-    if (!nombre) { alert("Primero guarda tu nombre en la pestaña de Inicio."); return; }
+    if (!nombre) { alert("Primero guarda tu nombre en Inicio."); return; }
 
     const datos = {
         nombre: nombre, equipo: equipo || "Sin equipo", tipo: "Playoffs",
@@ -132,30 +119,20 @@ function guardarPronosticosPlayoffs() {
         or_2_vs_1: document.getElementById('or_2_vs_1').value || "-",
         or_3_4: document.getElementById('or_3_vs_4').value || "-",
         or_4_vs_3: document.getElementById('or_4_vs_3').value || "-",
-        occ_repechaje_a: document.getElementById('occ_repechaje_a').value || "-",
-        occ_repechaje_b: document.getElementById('occ_repechaje_b').value || "-",
-        or_repechaje_a: document.getElementById('or_repechaje_a').value || "-",
-        or_repechaje_b: document.getElementById('or_repechaje_b').value || "-",
-        occ_final_a: document.getElementById('occ_final_a').value || "-",
-        occ_final_b: document.getElementById('occ_final_b').value || "-",
-        or_final_a: document.getElementById('or_final_a').value || "-",
-        or_final_b: document.getElementById('or_final_b').value || "-",
-        nacional_occ: document.getElementById('nacional_occ').value || "-",
-        nacional_or: document.getElementById('nacional_or').value || "-",
+        occ_repechaje_a: "-", occ_repechaje_b: "-", or_repechaje_a: "-", or_repechaje_b: "-",
+        occ_final_a: "-", occ_final_b: "-", or_final_a: "-", or_final_b: "-",
+        nacional_occ: "-", nacional_or: "-",
         zona_occ: "-", zona_or: "-", campeon: "-", subcampeon: "-"
     };
     enviarAGoogle(datos);
 }
 
-// --- GUARDAR ZONAS ---
 function guardarZonas() {
     const nombre = localStorage.getItem('nombrePenaT2S1');
     const equipo = localStorage.getItem('equipoPenaT2S1');
-    if (!nombre) { alert("Primero guarda tu nombre en la pestaña de Inicio."); return; }
-
+    if (!nombre) { alert("Primero guarda tu nombre en Inicio."); return; }
     const ordenOcc = [...document.querySelectorAll('#zona-occidental li')].map(li => li.textContent).join(" > ");
     const ordenOr = [...document.querySelectorAll('#zona-oriental li')].map(li => li.textContent).join(" > ");
-
     const datos = {
         nombre: nombre, equipo: equipo || "Sin equipo", tipo: "Zonas",
         occ_1_2: "-", occ_2_vs_1: "-", occ_3_4: "-", occ_4_vs_3: "-",
@@ -169,18 +146,13 @@ function guardarZonas() {
     enviarAGoogle(datos);
 }
 
-// --- GUARDAR BONUS ---
 function guardarBonus() {
     const nombre = localStorage.getItem('nombrePenaT2S1');
     const equipo = localStorage.getItem('equipoPenaT2S1');
-    if (!nombre) { alert("Primero guarda tu nombre en la pestaña de Inicio."); return; }
-    
+    if (!nombre) { alert("Primero guarda tu nombre en Inicio."); return; }
     const campeon = document.getElementById('campeonSelect').value;
     const subcampeon = document.getElementById('subcampeonSelect').value;
-
-    if (!campeon || !subcampeon) { alert("Debes seleccionar un Campeón y un Subcampeón."); return; }
-    if (campeon === subcampeon) { alert("El Campeón y el Subcampeón no pueden ser el mismo equipo."); return; }
-
+    if (!campeon || !subcampeon) { alert("Debes seleccionar Campeón y Subcampeón."); return; }
     const datos = {
         nombre: nombre, equipo: equipo || "Sin equipo", tipo: "Bonus",
         occ_1_2: "-", occ_2_vs_1: "-", occ_3_4: "-", occ_4_vs_3: "-",
@@ -194,19 +166,16 @@ function guardarBonus() {
     enviarAGoogle(datos);
 }
 
-// --- LÓGICA DE ARRASTRAR Y SOLTAR (ZONAS) ---
 function renderizarZonas() {
     const zonaOcc = document.getElementById('zona-occidental');
     const zonaOr = document.getElementById('zona-oriental');
     if(!zonaOcc || !zonaOr) return;
     zonaOcc.innerHTML = ''; zonaOr.innerHTML = '';
-
     equiposOccidentales.forEach(eq => {
         const li = document.createElement('li');
         li.draggable = true; li.textContent = eq;
         configurarDrag(li); zonaOcc.appendChild(li);
     });
-
     equiposOrientales.forEach(eq => {
         const li = document.createElement('li');
         li.draggable = true; li.textContent = eq;
@@ -240,19 +209,17 @@ function getDragAfterElement(container, y) {
     }, { offset: Number.NEGATIVE_INFINITY }).element;
 }
 
-// --- LEER Y DIBUJAR DATOS (VÍA WORKER) ---
+// --- LEER DATOS DIRECTO DE GOOGLE ---
 function cargarDatosEnVivo() {
     if (URL_APPS_SCRIPT === "") return;
 
-    fetch(URL_WORKER)
+    fetch(URL_APPS_SCRIPT)
     .then(response => response.json())
     .then(data => {
-        // 1. DIBUJAR NOTICIAS
         const contenedorNoticias = document.getElementById('contenedorNoticias');
         const listaNoticias = data.noticias || [];
-
         if (listaNoticias.length === 0) {
-            contenedorNoticias.innerHTML = '<p style="color: #666; font-style: italic;">No hay noticias por el momento.</p>';
+            contenedorNoticias.innerHTML = '<p style="color: #666; font-style: italic;">No hay noticias.</p>';
         } else {
             contenedorNoticias.innerHTML = '';
             listaNoticias.reverse().forEach(noticia => {
@@ -266,27 +233,21 @@ function cargarDatosEnVivo() {
             });
         }
 
-        // 2. DIBUJAR TABLA CON MEDALLAS
         const tbody = document.getElementById('leaderboard-body');
         const usuariosReales = data.tabla.filter(user => user.Nombre && user.Nombre !== "");
-
         if (usuariosReales.length === 0) {
-            tbody.innerHTML = '<tr><td colspan="7" style="text-align: center;">Aún no hay puntuaciones.</td></tr>';
+            tbody.innerHTML = '<tr><td colspan="7" style="text-align: center;">Sin puntuaciones.</td></tr>';
             return;
         }
-
         usuariosReales.sort((a, b) => (parseFloat(b.Puntos) || 0) - (parseFloat(a.Puntos) || 0));
-
         tbody.innerHTML = '';
         const nombreActual = localStorage.getItem('nombrePenaT2S1');
-
         usuariosReales.forEach((user, index) => {
             const tr = document.createElement('tr');
             if (user.Nombre === nombreActual) {
                 tr.style.backgroundColor = "#eef2f5";
                 tr.style.fontWeight = "bold";
             }
-
             let medalla = (index + 1) + "°";
             if (index === 0) medalla = "🥇";
             if (index === 1) medalla = "🥈";
@@ -306,6 +267,6 @@ function cargarDatosEnVivo() {
     })
     .catch(error => {
         console.error("Error al cargar datos:", error);
-        document.getElementById('contenedorNoticias').innerHTML = '<p style="color: red;">Error al cargar datos. Revisa el Worker o la URL de Google.</p>';
+        document.getElementById('contenedorNoticias').innerHTML = '<p style="color: red;">Error al cargar datos. Revisa la consola.</p>';
     });
 }
