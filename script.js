@@ -1,8 +1,8 @@
 // ==========================================
 // CONFIGURACIÓN DE GOOGLE SHEETS (PEÑA T2S1)
 // ==========================================
-const URL_APPS_SCRIPT = const URL_APPS_SCRIPT = https://script.google.com/macros/s/AKfycbwye-jm-d7UaN_uZEn75MQw-6x34u_PrMYpZp55AhwXdDbltSMrfw0JGwQE0wgVE3w-Cg/exec";
-
+const URL_APPS_SCRIPT = "https://script.google.com/macros/s/AKfycbwxnY5WZQyGmZjCfmJStJ83nCZxSqiIfLUjMxL1MSNCOY4-BXWVFigE-_-Rpq1bbtwVdg/exec";
+const URL_WORKER = "https://pronosticost2s1-com.pedroalejandroexpositonapoles.workers.dev"; 
 
 // ⚠️ IMPORTANTE: Cambia este número a medida que avance el torneo:
 // 1 = Cuartos de Final
@@ -51,27 +51,21 @@ function gestionarEtapas() {
     for (let i = 1; i <= 4; i++) {
         const etapaDiv = document.getElementById(`etapa-${i}`);
         if (!etapaDiv) continue;
-
         const btnEtapa = etapaDiv.querySelector('.btn-etapa');
-
         if (i <= ETAPA_ACTUAL) {
             etapaDiv.classList.remove('locked-stage');
             const lockMsg = etapaDiv.querySelector('.lock-message');
             if(lockMsg) lockMsg.style.display = 'none';
-            
             etapaDiv.querySelectorAll('input').forEach(inp => inp.disabled = false);
             if(btnEtapa) btnEtapa.disabled = false;
-            
             const roundBlock = etapaDiv.querySelector('.round-block');
             if(roundBlock) roundBlock.style.opacity = '1';
         } else {
             etapaDiv.classList.add('locked-stage');
             const lockMsg = etapaDiv.querySelector('.lock-message');
             if(lockMsg) lockMsg.style.display = 'block';
-            
             etapaDiv.querySelectorAll('input').forEach(inp => inp.disabled = true);
             if(btnEtapa) btnEtapa.disabled = true;
-            
             const roundBlock = etapaDiv.querySelector('.round-block');
             if(roundBlock) roundBlock.style.opacity = '0.5';
         }
@@ -82,26 +76,20 @@ function gestionarEtapas() {
 function guardarPerfil() {
     const nombre = document.getElementById('userName').value.trim();
     const equipo = document.getElementById('equipoFavorito').value;
-
     if (nombre === "") { alert("Por favor, ingresa tu nombre."); return; }
     if (equipo === "") { alert("Por favor, selecciona tu equipo favorito."); return; }
-
     localStorage.setItem('nombrePenaT2S1', nombre);
     localStorage.setItem('equipoPenaT2S1', equipo);
-    
     document.getElementById('saludo').textContent = `Hola, ${nombre}! Tu equipo es ${equipo}.`;
     alert(`¡Perfil guardado! Bienvenido, ${nombre} (Fan de ${equipo}).`);
-    
     cargarDatosEnVivo();
 }
 
-// --- FUNCIÓN PARA ENVIAR DATOS (CON PROXY DE CLOUDFLARE) ---
+// --- FUNCIÓN PARA ENVIAR DATOS (VÍA WORKER) ---
 function enviarAGoogle(datos) {
     if (URL_APPS_SCRIPT === "") { alert("⚠️ Falta configurar la URL de Google."); return; }
     
-    const URL_PROXY = "https://pronosticost2s1-com.pedroalejandroexpositonapoles.workers.dev";
-
-    fetch(URL_PROXY, {
+    fetch(URL_WORKER, {
         method: 'POST',
         headers: { 'Content-Type': 'text/plain' },
         body: JSON.stringify(datos)
@@ -252,15 +240,14 @@ function getDragAfterElement(container, y) {
     }, { offset: Number.NEGATIVE_INFINITY }).element;
 }
 
-// --- LEER Y DIBUJAR DATOS (CON PROXY DE CLOUDFLARE) ---
+// --- LEER Y DIBUJAR DATOS (VÍA WORKER) ---
 function cargarDatosEnVivo() {
     if (URL_APPS_SCRIPT === "") return;
 
-    const URL_PROXY_GET = "https://pronosticost2s1-com.pedroalejandroexpositonapoles.workers.dev";
-
-    fetch(URL_PROXY_GET)
+    fetch(URL_WORKER)
     .then(response => response.json())
     .then(data => {
+        // 1. DIBUJAR NOTICIAS
         const contenedorNoticias = document.getElementById('contenedorNoticias');
         const listaNoticias = data.noticias || [];
 
@@ -279,6 +266,7 @@ function cargarDatosEnVivo() {
             });
         }
 
+        // 2. DIBUJAR TABLA CON MEDALLAS
         const tbody = document.getElementById('leaderboard-body');
         const usuariosReales = data.tabla.filter(user => user.Nombre && user.Nombre !== "");
 
@@ -318,6 +306,6 @@ function cargarDatosEnVivo() {
     })
     .catch(error => {
         console.error("Error al cargar datos:", error);
-        document.getElementById('contenedorNoticias').innerHTML = '<p style="color: red;">Error al cargar datos. Revisa la consola (F12).</p>';
+        document.getElementById('contenedorNoticias').innerHTML = '<p style="color: red;">Error al cargar datos. Revisa el Worker o la URL de Google.</p>';
     });
 }
