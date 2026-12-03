@@ -2,12 +2,13 @@
 // CONFIGURACIÓN
 // ==========================================
 const URL_APPS_SCRIPT = "https://script.google.com/macros/s/AKfycbwxnY5WZQyGmZjCfmJStJ83nCZxSqiIfLUjMxL1MSNCOY4-BXWVFigE-_-Rpq1bbtwVdg/exec";
-const ETAPA_ACTUAL = 1; 
+
+// ⚠️ IMPORTANTE: ETAPA_ACTUAL = 2 (Repechaje habilitado)
+const ETAPA_ACTUAL = 2; 
 
 const equiposOccidentales = ["Pinar del Río", "Isla de la Juventud", "Mayabeque", "Artemisa", "Industriales", "Matanzas", "Cienfuegos", "Villa Clara"];
 const equiposOrientales = ["Sancti Spíritus", "Ciego de Ávila", "Camagüey", "Las Tunas", "Holguín", "Granma", "Guantánamo", "Santiago de Cuba"];
 
-// Función para cambiar pestañas
 function cambiarPestana(idPestana, boton) {
     const pestanas = document.querySelectorAll('.tab-content');
     pestanas.forEach(p => p.classList.remove('active'));
@@ -17,9 +18,7 @@ function cambiarPestana(idPestana, boton) {
     boton.classList.add('active');
 }
 
-// --- INICIO: RECUPERAR DATOS GUARDADOS ---
 window.onload = function() {
-    // 1. Recuperar Nombre y Equipo
     const nombreGuardado = localStorage.getItem('nombrePenaT2S1');
     const equipoGuardado = localStorage.getItem('equipoPenaT2S1');
     
@@ -29,25 +28,19 @@ window.onload = function() {
         if (equipoGuardado) document.getElementById('equipoFavorito').value = equipoGuardado;
     }
     
-    // 2. Recuperar los pronósticos que dejó escritos (Borrador)
     recuperarBorrador();
-
     renderizarZonas();
     cargarDatosEnVivo();
     gestionarEtapas();
 
     const btnGuardar = document.getElementById('btnGuardarPerfil');
-    if (btnGuardar) {
-        btnGuardar.addEventListener('click', guardarPerfil);
-    }
+    if (btnGuardar) btnGuardar.addEventListener('click', guardarPerfil);
 
-    // 3. Escuchar cada vez que escriben un número para guardarlo
     document.querySelectorAll('.victory-input').forEach(input => {
         input.addEventListener('input', guardarBorrador);
     });
 };
 
-// --- GUARDAR BORRADOR (Para que no pierdan los números al salir) ---
 function guardarBorrador() {
     const borrador = {};
     document.querySelectorAll('.victory-input').forEach(input => {
@@ -56,7 +49,6 @@ function guardarBorrador() {
     localStorage.setItem('borradorPenaT2S1', JSON.stringify(borrador));
 }
 
-// --- RECUPERAR BORRADOR ---
 function recuperarBorrador() {
     const borradorGuardado = localStorage.getItem('borradorPenaT2S1');
     if (borradorGuardado) {
@@ -68,7 +60,6 @@ function recuperarBorrador() {
     }
 }
 
-// --- GESTIONAR ETAPAS ---
 function gestionarEtapas() {
     for (let i = 1; i <= 4; i++) {
         const etapaDiv = document.getElementById(`etapa-${i}`);
@@ -94,22 +85,18 @@ function gestionarEtapas() {
     }
 }
 
-// --- GUARDAR PERFIL ---
 function guardarPerfil() {
     const nombre = document.getElementById('userName').value.trim();
     const equipo = document.getElementById('equipoFavorito').value;
     if (nombre === "") { alert("Por favor, ingresa tu nombre."); return; }
     if (equipo === "") { alert("Por favor, selecciona tu equipo favorito."); return; }
-    
     localStorage.setItem('nombrePenaT2S1', nombre);
     localStorage.setItem('equipoPenaT2S1', equipo);
-    
     document.getElementById('saludo').textContent = `Hola, ${nombre}! Tu equipo es ${equipo}.`;
     alert(`¡Perfil guardado! Bienvenido, ${nombre} (Fan de ${equipo}).`);
     cargarDatosEnVivo();
 }
 
-// --- ENVIAR A GOOGLE ---
 function enviarAGoogle(datos) {
     if (URL_APPS_SCRIPT === "") { alert("⚠️ Falta configurar la URL."); return; }
     
@@ -124,7 +111,6 @@ function enviarAGoogle(datos) {
             const res = JSON.parse(text);
             if (res.result === "success") {
                 alert("¡Guardado exitosamente!");
-                // Limpiamos el borrador porque ya se guardó oficialmente
                 localStorage.removeItem('borradorPenaT2S1'); 
                 cargarDatosEnVivo();
             } else {
@@ -142,7 +128,6 @@ function enviarAGoogle(datos) {
     });
 }
 
-// --- GUARDAR PLAYOFFS ---
 function guardarPronosticosPlayoffs() {
     const nombre = localStorage.getItem('nombrePenaT2S1');
     const equipo = localStorage.getItem('equipoPenaT2S1');
@@ -150,30 +135,29 @@ function guardarPronosticosPlayoffs() {
 
     const datos = {
         nombre: nombre, equipo: equipo || "Sin equipo", tipo: "Playoffs",
-        occ_1_2: document.getElementById('occ_1_vs_2').value || "-",
-        occ_2_vs_1: document.getElementById('occ_2_vs_1').value || "-",
-        occ_3_4: document.getElementById('occ_3_vs_4').value || "-",
-        occ_4_vs_3: document.getElementById('occ_4_vs_3').value || "-",
-        or_1_2: document.getElementById('or_1_vs_2').value || "-",
-        or_2_vs_1: document.getElementById('or_2_vs_1').value || "-",
-        or_3_4: document.getElementById('or_3_vs_4').value || "-",
-        or_4_vs_3: document.getElementById('or_4_vs_3').value || "-",
+        occ_1_2: document.getElementById('occ_1_vs_2') ? document.getElementById('occ_1_vs_2').value : "-",
+        occ_2_vs_1: document.getElementById('occ_2_vs_1') ? document.getElementById('occ_2_vs_1').value : "-",
+        occ_3_4: document.getElementById('occ_3_vs_4') ? document.getElementById('occ_3_vs_4').value : "-",
+        occ_4_vs_3: document.getElementById('occ_4_vs_3') ? document.getElementById('occ_4_vs_3').value : "-",
+        or_1_2: document.getElementById('or_1_vs_2') ? document.getElementById('or_1_vs_2').value : "-",
+        or_2_vs_1: document.getElementById('or_2_vs_1') ? document.getElementById('or_2_vs_1').value : "-",
+        or_3_4: document.getElementById('or_3_vs_4') ? document.getElementById('or_3_vs_4').value : "-",
+        or_4_vs_3: document.getElementById('or_4_vs_3') ? document.getElementById('or_4_vs_3').value : "-",
         occ_repechaje_a: document.getElementById('occ_repechaje_a').value || "-",
         occ_repechaje_b: document.getElementById('occ_repechaje_b').value || "-",
         or_repechaje_a: document.getElementById('or_repechaje_a').value || "-",
         or_repechaje_b: document.getElementById('or_repechaje_b').value || "-",
-        occ_final_a: document.getElementById('occ_final_a').value || "-",
-        occ_final_b: document.getElementById('occ_final_b').value || "-",
-        or_final_a: document.getElementById('or_final_a').value || "-",
-        or_final_b: document.getElementById('or_final_b').value || "-",
-        nacional_occ: document.getElementById('nacional_occ').value || "-",
-        nacional_or: document.getElementById('nacional_or').value || "-",
+        occ_final_a: document.getElementById('occ_final_a') ? document.getElementById('occ_final_a').value : "-",
+        occ_final_b: document.getElementById('occ_final_b') ? document.getElementById('occ_final_b').value : "-",
+        or_final_a: document.getElementById('or_final_a') ? document.getElementById('or_final_a').value : "-",
+        or_final_b: document.getElementById('or_final_b') ? document.getElementById('or_final_b').value : "-",
+        nacional_occ: document.getElementById('nacional_occ') ? document.getElementById('nacional_occ').value : "-",
+        nacional_or: document.getElementById('nacional_or') ? document.getElementById('nacional_or').value : "-",
         zona_occ: "-", zona_or: "-", campeon: "-", subcampeon: "-"
     };
     enviarAGoogle(datos);
 }
 
-// --- GUARDAR ZONAS ---
 function guardarZonas() {
     const nombre = localStorage.getItem('nombrePenaT2S1');
     const equipo = localStorage.getItem('equipoPenaT2S1');
@@ -195,7 +179,6 @@ function guardarZonas() {
     enviarAGoogle(datos);
 }
 
-// --- GUARDAR BONUS ---
 function guardarBonus() {
     const nombre = localStorage.getItem('nombrePenaT2S1');
     const equipo = localStorage.getItem('equipoPenaT2S1');
@@ -220,7 +203,6 @@ function guardarBonus() {
     enviarAGoogle(datos);
 }
 
-// --- LÓGICA DE ARRASTRAR Y SOLTAR (ZONAS) ---
 function renderizarZonas() {
     const zonaOcc = document.getElementById('zona-occidental');
     const zonaOr = document.getElementById('zona-oriental');
@@ -266,7 +248,6 @@ function getDragAfterElement(container, y) {
     }, { offset: Number.NEGATIVE_INFINITY }).element;
 }
 
-// --- LEER DATOS ---
 function cargarDatosEnVivo() {
     if (URL_APPS_SCRIPT === "") return;
 
