@@ -1,3 +1,10 @@
+const CACHE_NAME = 'pena-t2s1-v1';
+self.addEventListener('install', (event) => {
+  self.skipWaiting(); // Fuerza a activarse de inmediato
+});
+self.addEventListener('activate', (event) => {
+  event.waitUntil(clients.claim()); // Toma el control de la página
+});
 self.addEventListener('fetch', (event) => {
-  // Este evento vacío es suficiente para que Chrome permita instalar la app
+  // Esto es lo que Chrome necesita ver para permitir la instalación
 });
