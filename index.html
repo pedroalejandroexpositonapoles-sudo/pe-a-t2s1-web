@@ -29,22 +29,21 @@
 
     <div class="layout-grid">
         
+        <!-- COLUMNA IZQUIERDA: MARCADOR OCCIDENTE -->
         <aside class="sidebar left-sidebar">
             <h3>Occidente</h3>
-            <div class="team-logos-grid">
-                <img src="logopinardelrio.jpeg" alt="Pinar del Río" class="team-logo" title="Pinar del Río">
-                <img src="logolaisladelajuventud.jpeg" alt="Isla de la Juventud" class="team-logo" title="Isla de la Juventud">
-                <img src="logomayabeque.jpeg" alt="Mayabeque" class="team-logo" title="Mayabeque">
-                <img src="logoartemisa.jpeg" alt="Artemisa" class="team-logo" title="Artemisa">
-                <img src="logoindustriales.jpeg" alt="Industriales" class="team-logo" title="Industriales">
-                <img src="logomatanzas.jpeg" alt="Matanzas" class="team-logo" title="Matanzas">
-                <img src="logocienfuegos.jpeg" alt="Cienfuegos" class="team-logo" title="Cienfuegos">
-                <img src="logovillaclara.jpeg" alt="Villa Clara" class="team-logo" title="Villa Clara">
+            <div class="live-score-widget">
+                <button class="nav-arrow" onclick="cambiarDia(-1, 'Occidente')">&lt;</button>
+                <div class="match-info" id="match-occidente">
+                    <p style="font-size: 0.8rem; text-align: center;">Cargando...</p>
+                </div>
+                <button class="nav-arrow" onclick="cambiarDia(1, 'Occidente')">&gt;</button>
             </div>
         </aside>
 
         <main class="main-content">
             
+            <!-- PESTAÑA 1: INICIO -->
             <section id="inicio" class="tab-content active">
                 <div class="card">
                     <h2>Bienvenido a la Peña</h2>
@@ -97,7 +96,7 @@
                     </div>
                     <p class="instruction">Escribe cuántas victorias crees que tendrá el ganador y guarda cada etapa.</p>
                     
-                    <!-- ETAPA 2: REPECHAJE (ACTIVA Y ARRIBA) -->
+                    <!-- ETAPA 2: REPECHAJE (ACTIVA) -->
                     <div class="stage-container" id="etapa-2">
                         <div class="round-title" style="background: #f39c12;">Etapa 2: Repechaje</div>
                         <p class="note-small" style="margin-bottom: 10px;">¡El que gane avanza a la Final de Zona!</p>
@@ -168,7 +167,7 @@
                         </div>
                     </div>
 
-                    <!-- ETAPA 1: CUARTOS (FINALIZADA Y ABAJO) -->
+                    <!-- ETAPA 1: CUARTOS (FINALIZADA) -->
                     <div class="stage-container locked-stage" id="etapa-1">
                         <div class="round-title" style="background: #555;">Etapa 1: Cuartos de Final (Finalizada)</div>
                         <div class="lock-message" style="background: #d4edda; color: #155724; border-color: #c3e6cb;">✅ Etapa finalizada. Los votos ya están cerrados.</div>
@@ -205,6 +204,7 @@
                 </div>
             </section>
 
+            <!-- PESTAÑA 3: ZONAS -->
             <section id="zonas" class="tab-content">
                 <div class="card">
                     <h2>Orden de las Zonas</h2>
@@ -225,6 +225,7 @@
                 </div>
             </section>
 
+            <!-- PESTAÑA 4: BONUS -->
             <section id="bonus" class="tab-content">
                 <div class="card">
                     <div class="card-header">
@@ -284,6 +285,7 @@
                 </div>
             </section>
 
+            <!-- PESTAÑA 5: TABLA -->
             <section id="tabla" class="tab-content">
                 <div class="card">
                     <div class="card-header">
@@ -313,6 +315,7 @@
                 </div>
             </section>
 
+            <!-- PESTAÑA 6: HISTORIAL -->
             <section id="historial" class="tab-content">
                 <div class="card">
                     <h2>Historial de Torneos</h2>
@@ -322,17 +325,15 @@
 
         </main>
 
+        <!-- COLUMNA DERECHA: MARCADOR ORIENTE -->
         <aside class="sidebar right-sidebar">
             <h3>Oriente</h3>
-            <div class="team-logos-grid">
-                <img src="logosanctispiritus.jpeg" alt="Sancti Spíritus" class="team-logo" title="Sancti Spíritus">
-                <img src="logociegodeavila.jpeg" alt="Ciego de Ávila" class="team-logo" title="Ciego de Ávila">
-                <img src="logocamaguey.jpeg" alt="Camagüey" class="team-logo" title="Camagüey">
-                <img src="logolastunas.jpeg" alt="Las Tunas" class="team-logo" title="Las Tunas">
-                <img src="logoholguin.jpeg" alt="Holguín" class="team-logo" title="Holguín">
-                <img src="logogranma.jpeg" alt="Granma" class="team-logo" title="Granma">
-                <img src="logoguantanamo.jpeg" alt="Guantánamo" class="team-logo" title="Guantánamo">
-                <img src="logosantiagodecuba.jpeg" alt="Santiago de Cuba" class="team-logo" title="Santiago de Cuba">
+            <div class="live-score-widget">
+                <button class="nav-arrow" onclick="cambiarDia(-1, 'Oriente')">&lt;</button>
+                <div class="match-info" id="match-oriente">
+                    <p style="font-size: 0.8rem; text-align: center;">Cargando...</p>
+                </div>
+                <button class="nav-arrow" onclick="cambiarDia(1, 'Oriente')">&gt;</button>
             </div>
         </aside>
 
