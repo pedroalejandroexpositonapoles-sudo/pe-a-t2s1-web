@@ -65,7 +65,7 @@ header p { font-size: 1rem; color: #a0b2c6; font-style: italic;}
 
 .layout-grid {
     display: grid;
-    grid-template-columns: 180px 1fr 180px;
+    grid-template-columns: 200px 1fr 200px;
     gap: 20px;
     max-width: 1200px;
     margin: 20px auto;
@@ -131,7 +131,7 @@ input:focus, select:focus { outline: none; border-color: var(--azul-oscuro); }
 
 footer { text-align: center; margin-top: 3rem; color: #888; font-size: 0.9rem; position: relative; z-index: 1;}
 
-/* --- WIDGET DE MARCADOR EN VIVO (NUEVO) --- */
+/* --- WIDGET DE MARCADOR EN VIVO --- */
 .live-score-widget {
     display: flex;
     align-items: center;
@@ -160,16 +160,7 @@ footer { text-align: center; margin-top: 3rem; color: #888; font-size: 0.9rem; p
 .match-fase { font-size: 0.7rem; color: #888; margin-bottom: 5px; display: block; }
 .match-teams-live { display: flex; align-items: center; justify-content: center; gap: 10px; }
 .team-live { display: flex; flex-direction: column; align-items: center; font-size: 0.8rem; font-weight: bold; }
-.team-live img { 
-    width: 40px !important; 
-    height: 40px !important; 
-    max-width: 40px !important;
-    object-fit: contain; 
-    margin-bottom: 5px; 
-    border-radius: 50%;
-    background: white;
-    padding: 2px;
-}
+.team-live img { width: 35px; height: 35px; object-fit: contain; margin-bottom: 3px; }
 .score-live { font-size: 1.5rem; font-weight: bold; color: var(--azul-oscuro); }
 .winner-highlight { color: var(--rojo-vibrante); }
 
@@ -181,7 +172,6 @@ footer { text-align: center; margin-top: 3rem; color: #888; font-size: 0.9rem; p
     .app-nav { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; padding: 10px; -webkit-overflow-scrolling: touch; }
     .app-nav::-webkit-scrollbar { display: none; }
     .nav-btn { padding: 8px 12px; font-size: 0.9rem; }
-    .logo-img { max-width: 120px; }
     .card { padding: 1rem; }
     .table-responsive { border: none; }
     .score-table { min-width: 100%; font-size: 0.8rem; }
