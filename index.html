@@ -4,6 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Peña T2S1 - App Oficial</title>
+    
+    <!-- ESTA ES LA LÍNEA MÁGICA PARA INSTALAR COMO APP -->
+    <link rel="manifest" href="manifest.json">
+    
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -43,6 +47,7 @@
 
         <main class="main-content">
             
+            <!-- PESTAÑA 1: INICIO -->
             <section id="inicio" class="tab-content active">
                 <div class="card">
                     <h2>Bienvenido a la Peña</h2>
@@ -86,6 +91,7 @@
                 </div>
             </section>
 
+            <!-- PESTAÑA 2: PLAYOFFS -->
             <section id="playoffs" class="tab-content">
                 <div class="card">
                     <div class="card-header">
@@ -94,6 +100,7 @@
                     </div>
                     <p class="instruction">Escribe cuántas victorias crees que tendrá el ganador y guarda cada etapa.</p>
                     
+                    <!-- ETAPA 2: REPECHAJE (ACTIVA) -->
                     <div class="stage-container" id="etapa-2">
                         <div class="round-title" style="background: #f39c12;">Etapa 2: Repechaje</div>
                         <p class="note-small" style="margin-bottom: 10px;">¡El que gane avanza a la Final de Zona!</p>
@@ -131,6 +138,7 @@
                         <button class="btn btn-accent btn-etapa" onclick="guardarPronosticosPlayoffs()" style="width: 100%; margin-top: 1rem;">Guardar Repechaje</button>
                     </div>
 
+                    <!-- ETAPA 3: FINALES DE ZONA (BLOQUEADA) -->
                     <div class="stage-container locked-stage" id="etapa-3">
                         <div class="round-title" style="background: #8e44ad;">Etapa 3: Finales de Zona</div>
                         <div class="lock-message">⏳ Se habilitará cuando termine el Repechaje</div>
@@ -149,6 +157,7 @@
                         </div>
                     </div>
 
+                    <!-- ETAPA 4: GRAN FINAL (BLOQUEADA) -->
                     <div class="stage-container locked-stage" id="etapa-4">
                         <div class="round-title" style="background: var(--rojo-vibrante);">Etapa 4: Gran Final Nacional (A ganar 4)</div>
                         <div class="lock-message">⏳ Se habilitará cuando termine la Etapa 3</div>
@@ -162,6 +171,7 @@
                         </div>
                     </div>
 
+                    <!-- ETAPA 1: CUARTOS (FINALIZADA) -->
                     <div class="stage-container locked-stage" id="etapa-1">
                         <div class="round-title" style="background: #555;">Etapa 1: Cuartos de Final (Finalizada)</div>
                         <div class="lock-message" style="background: #d4edda; color: #155724; border-color: #c3e6cb;">✅ Etapa finalizada. Los votos ya están cerrados.</div>
@@ -198,6 +208,7 @@
                 </div>
             </section>
 
+            <!-- PESTAÑA 3: ZONAS -->
             <section id="zonas" class="tab-content">
                 <div class="card">
                     <h2>Orden de las Zonas</h2>
@@ -218,6 +229,7 @@
                 </div>
             </section>
 
+            <!-- PESTAÑA 4: BONUS -->
             <section id="bonus" class="tab-content">
                 <div class="card">
                     <div class="card-header">
@@ -277,6 +289,7 @@
                 </div>
             </section>
 
+            <!-- PESTAÑA 5: TABLA -->
             <section id="tabla" class="tab-content">
                 <div class="card">
                     <div class="card-header">
@@ -306,6 +319,7 @@
                 </div>
             </section>
 
+            <!-- PESTAÑA 6: HISTORIAL -->
             <section id="historial" class="tab-content">
                 <div class="card">
                     <h2>Historial de Torneos</h2>
