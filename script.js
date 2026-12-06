@@ -1,10 +1,9 @@
 // ==========================================
 // CONFIGURACIÓN
 // ==========================================
-const URL_APPS_SCRIPT = "https://script.google.com/macros/s/AKfycbxaUD8-rTKLcFWmWL6SqkmiEx8ucKAjMXTMnRfuvwez-9Yr7fVDk-JIkw0DJPmt-rnZfQ/exec"; 
+const URL_APPS_SCRIPT = "AQUI_PEGA_TU_URL_DE_GOOGLE_ACTUAL"; // <-- PON TU URL AQUÍ
 const ETAPA_ACTUAL = 2; 
 
-// Variables globales para el calendario
 let datosCalendario = [];
 let indiceOcc = 0;
 let indiceOr = 0;
@@ -12,7 +11,6 @@ let indiceOr = 0;
 const equiposOccidentales = ["Pinar del Río", "Isla de la Juventud", "Mayabeque", "Artemisa", "Industriales", "Matanzas", "Cienfuegos", "Villa Clara"];
 const equiposOrientales = ["Sancti Spíritus", "Ciego de Ávila", "Camagüey", "Las Tunas", "Holguín", "Granma", "Guantánamo", "Santiago de Cuba"];
 
-// Diccionario de logos para el marcador en vivo
 const diccionarioLogos = {
     "Pinar del Río": "logopinardelrio.jpeg", "Isla de la Juventud": "logolaisladelajuventud.jpeg",
     "Mayabeque": "logomayabeque.jpeg", "Artemisa": "logoartemisa.jpeg",
@@ -56,7 +54,6 @@ window.onload = function() {
     });
 };
 
-// --- LÓGICA DEL CALENDARIO ---
 function cambiarDia(direccion, zona) {
     const partidosZona = datosCalendario.filter(p => p.Zona === zona);
     if (partidosZona.length === 0) return;
@@ -104,7 +101,6 @@ function dibujarMarcador(partido, zona) {
     `;
 }
 
-// --- RESTO DE FUNCIONES (Borrador, Perfil, Guardar, etc.) ---
 function guardarBorrador() {
     const borrador = {};
     document.querySelectorAll('.victory-input').forEach(input => {
@@ -162,7 +158,7 @@ function guardarPerfil() {
 }
 
 function enviarAGoogle(datos) {
-    if (URL_APPS_SCRIPT === "URL_GOOGLE_AQUI") { alert("⚠️ Falta configurar la URL."); return; }
+    if (URL_APPS_SCRIPT === "AQUI_PEGA_TU_URL_DE_GOOGLE_ACTUAL") { alert("⚠️ Falta configurar la URL."); return; }
     
     fetch(URL_APPS_SCRIPT, {
         method: 'POST',
@@ -313,12 +309,11 @@ function getDragAfterElement(container, y) {
 }
 
 function cargarDatosEnVivo() {
-    if (URL_APPS_SCRIPT === "URL_GOOGLE_AQUI") return;
+    if (URL_APPS_SCRIPT === "AQUI_PEGA_TU_URL_DE_GOOGLE_ACTUAL") return;
 
     fetch(URL_APPS_SCRIPT)
     .then(response => response.json())
     .then(data => {
-        // 1. Calendario
         datosCalendario = data.calendario || [];
         if (datosCalendario.length > 0) {
             const occ = datosCalendario.filter(p => p.Zona === 'Occidente');
@@ -334,7 +329,6 @@ function cargarDatosEnVivo() {
             }
         }
 
-        // 2. Noticias
         const contenedorNoticias = document.getElementById('contenedorNoticias');
         const listaNoticias = data.noticias || [];
         if (listaNoticias.length === 0) {
@@ -352,7 +346,6 @@ function cargarDatosEnVivo() {
             });
         }
 
-        // 3. Tabla
         const tbody = document.getElementById('leaderboard-body');
         const usuariosReales = data.tabla.filter(user => user.Nombre && user.Nombre !== "");
         if (usuariosReales.length === 0) {
