@@ -1,0 +1,22 @@
+{
+  "name": "Peña T2S1 - Pronósticos",
+  "short_name": "Peña T2S1",
+  "description": "App oficial de pronósticos de la Peña Deportiva T2S1",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0b1b36",
+  "theme_color": "#0b1b36",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "logo.jpeg",
+      "sizes": "192x192",
+      "type": "image/jpeg"
+    },
+    {
+      "src": "logo.jpeg",
+      "sizes": "512x512",
+      "type": "image/jpeg"
+    }
+  ]
+}
