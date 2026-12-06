@@ -1,7 +1,7 @@
 // ==========================================
 // CONFIGURACIÓN
 // ==========================================
-const URL_APPS_SCRIPT = "URL_GOOGLE_AQUI"; // <-- PON TU URL NUEVA AQUÍ
+const URL_APPS_SCRIPT = "https://script.google.com/macros/s/AKfycbxaUD8-rTKLcFWmWL6SqkmiEx8ucKAjMXTMnRfuvwez-9Yr7fVDk-JIkw0DJPmt-rnZfQ/exec"; 
 const ETAPA_ACTUAL = 2; 
 
 // Variables globales para el calendario
