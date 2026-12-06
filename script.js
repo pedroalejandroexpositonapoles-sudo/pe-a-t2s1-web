@@ -1,13 +1,28 @@
 // ==========================================
 // CONFIGURACIÓN
 // ==========================================
-const URL_APPS_SCRIPT = "https://script.google.com/macros/s/AKfycbwxnY5WZQyGmZjCfmJStJ83nCZxSqiIfLUjMxL1MSNCOY4-BXWVFigE-_-Rpq1bbtwVdg/exec";
-
-// ⚠️ IMPORTANTE: ETAPA_ACTUAL = 2 (Repechaje habilitado)
+const URL_APPS_SCRIPT = "URL_GOOGLE_AQUI"; // <-- PON TU URL NUEVA AQUÍ
 const ETAPA_ACTUAL = 2; 
+
+// Variables globales para el calendario
+let datosCalendario = [];
+let indiceOcc = 0;
+let indiceOr = 0;
 
 const equiposOccidentales = ["Pinar del Río", "Isla de la Juventud", "Mayabeque", "Artemisa", "Industriales", "Matanzas", "Cienfuegos", "Villa Clara"];
 const equiposOrientales = ["Sancti Spíritus", "Ciego de Ávila", "Camagüey", "Las Tunas", "Holguín", "Granma", "Guantánamo", "Santiago de Cuba"];
+
+// Diccionario de logos para el marcador en vivo
+const diccionarioLogos = {
+    "Pinar del Río": "logopinardelrio.jpeg", "Isla de la Juventud": "logolaisladelajuventud.jpeg",
+    "Mayabeque": "logomayabeque.jpeg", "Artemisa": "logoartemisa.jpeg",
+    "Industriales": "logoindustriales.jpeg", "Matanzas": "logomatanzas.jpeg",
+    "Cienfuegos": "logocienfuegos.jpeg", "Villa Clara": "logovillaclara.jpeg",
+    "Sancti Spíritus": "logosanctispiritus.jpeg", "Ciego de Ávila": "logociegodeavila.jpeg",
+    "Camagüey": "logocamaguey.jpeg", "Las Tunas": "logolastunas.jpeg",
+    "Holguín": "logoholguin.jpeg", "Granma": "logogranma.jpeg",
+    "Guantánamo": "logoguantanamo.jpeg", "Santiago de Cuba": "logosantiagodecuba.jpeg"
+};
 
 function cambiarPestana(idPestana, boton) {
     const pestanas = document.querySelectorAll('.tab-content');
@@ -41,6 +56,55 @@ window.onload = function() {
     });
 };
 
+// --- LÓGICA DEL CALENDARIO ---
+function cambiarDia(direccion, zona) {
+    const partidosZona = datosCalendario.filter(p => p.Zona === zona);
+    if (partidosZona.length === 0) return;
+
+    if (zona === 'Occidente') {
+        indiceOcc += direccion;
+        if (indiceOcc < 0) indiceOcc = 0;
+        if (indiceOcc >= partidosZona.length) indiceOcc = partidosZona.length - 1;
+        dibujarMarcador(partidosZona[indiceOcc], 'Occidente');
+    } else {
+        indiceOr += direccion;
+        if (indiceOr < 0) indiceOr = 0;
+        if (indiceOr >= partidosZona.length) indiceOr = partidosZona.length - 1;
+        dibujarMarcador(partidosZona[indiceOr], 'Oriente');
+    }
+}
+
+function dibujarMarcador(partido, zona) {
+    const contenedor = document.getElementById(`match-${zona.toLowerCase()}`);
+    if (!contenedor) return;
+
+    const logoA = diccionarioLogos[partido.EquipoA] || 'logo.jpeg';
+    const logoB = diccionarioLogos[partido.EquipoB] || 'logo.jpeg';
+
+    const scoreA = parseInt(partido.ScoreA);
+    const scoreB = parseInt(partido.ScoreB);
+    const ganaA = scoreA > scoreB ? 'winner-highlight' : '';
+    const ganaB = scoreB > scoreA ? 'winner-highlight' : '';
+
+    contenedor.innerHTML = `
+        <span class="match-fase">${partido.Fecha} - ${partido.Fase}</span>
+        <div class="match-teams-live">
+            <div class="team-live">
+                <img src="${logoA}" alt="${partido.EquipoA}">
+                <span>${partido.EquipoA.substring(0,3).toUpperCase()}</span>
+            </div>
+            <div class="score-live">
+                <span class="${ganaA}">${scoreA}</span> - <span class="${ganaB}">${scoreB}</span>
+            </div>
+            <div class="team-live">
+                <img src="${logoB}" alt="${partido.EquipoB}">
+                <span>${partido.EquipoB.substring(0,3).toUpperCase()}</span>
+            </div>
+        </div>
+    `;
+}
+
+// --- RESTO DE FUNCIONES (Borrador, Perfil, Guardar, etc.) ---
 function guardarBorrador() {
     const borrador = {};
     document.querySelectorAll('.victory-input').forEach(input => {
@@ -98,7 +162,7 @@ function guardarPerfil() {
 }
 
 function enviarAGoogle(datos) {
-    if (URL_APPS_SCRIPT === "") { alert("⚠️ Falta configurar la URL."); return; }
+    if (URL_APPS_SCRIPT === "URL_GOOGLE_AQUI") { alert("⚠️ Falta configurar la URL."); return; }
     
     fetch(URL_APPS_SCRIPT, {
         method: 'POST',
@@ -249,11 +313,28 @@ function getDragAfterElement(container, y) {
 }
 
 function cargarDatosEnVivo() {
-    if (URL_APPS_SCRIPT === "") return;
+    if (URL_APPS_SCRIPT === "URL_GOOGLE_AQUI") return;
 
     fetch(URL_APPS_SCRIPT)
     .then(response => response.json())
     .then(data => {
+        // 1. Calendario
+        datosCalendario = data.calendario || [];
+        if (datosCalendario.length > 0) {
+            const occ = datosCalendario.filter(p => p.Zona === 'Occidente');
+            const or = datosCalendario.filter(p => p.Zona === 'Oriente');
+            
+            if (occ.length > 0) {
+                indiceOcc = occ.length - 1;
+                dibujarMarcador(occ[indiceOcc], 'Occidente');
+            }
+            if (or.length > 0) {
+                indiceOr = or.length - 1;
+                dibujarMarcador(or[indiceOr], 'Oriente');
+            }
+        }
+
+        // 2. Noticias
         const contenedorNoticias = document.getElementById('contenedorNoticias');
         const listaNoticias = data.noticias || [];
         if (listaNoticias.length === 0) {
@@ -271,6 +352,7 @@ function cargarDatosEnVivo() {
             });
         }
 
+        // 3. Tabla
         const tbody = document.getElementById('leaderboard-body');
         const usuariosReales = data.tabla.filter(user => user.Nombre && user.Nombre !== "");
         if (usuariosReales.length === 0) {
