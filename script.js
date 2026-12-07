@@ -2,7 +2,7 @@
 // CONFIGURACIÓN
 // ==========================================
 const URL_APPS_SCRIPT = "AQUI_PEGA_TU_URL_DE_GOOGLE_ACTUAL"; // <-- PON TU URL AQUÍ
-const ETAPA_ACTUAL = 2; 
+const ETAPA_ACTUAL = 3; 
 
 let datosCalendario = [];
 let indiceOcc = 0;
@@ -203,14 +203,14 @@ function guardarPronosticosPlayoffs() {
         or_2_vs_1: document.getElementById('or_2_vs_1') ? document.getElementById('or_2_vs_1').value : "-",
         or_3_4: document.getElementById('or_3_vs_4') ? document.getElementById('or_3_vs_4').value : "-",
         or_4_vs_3: document.getElementById('or_4_vs_3') ? document.getElementById('or_4_vs_3').value : "-",
-        occ_repechaje_a: document.getElementById('occ_repechaje_a').value || "-",
-        occ_repechaje_b: document.getElementById('occ_repechaje_b').value || "-",
-        or_repechaje_a: document.getElementById('or_repechaje_a').value || "-",
-        or_repechaje_b: document.getElementById('or_repechaje_b').value || "-",
-        occ_final_a: document.getElementById('occ_final_a') ? document.getElementById('occ_final_a').value : "-",
-        occ_final_b: document.getElementById('occ_final_b') ? document.getElementById('occ_final_b').value : "-",
-        or_final_a: document.getElementById('or_final_a') ? document.getElementById('or_final_a').value : "-",
-        or_final_b: document.getElementById('or_final_b') ? document.getElementById('or_final_b').value : "-",
+        occ_repechaje_a: document.getElementById('occ_repechaje_a') ? document.getElementById('occ_repechaje_a').value : "-",
+        occ_repechaje_b: document.getElementById('occ_repechaje_b') ? document.getElementById('occ_repechaje_b').value : "-",
+        or_repechaje_a: document.getElementById('or_repechaje_a') ? document.getElementById('or_repechaje_a').value : "-",
+        or_repechaje_b: document.getElementById('or_repechaje_b') ? document.getElementById('or_repechaje_b').value : "-",
+        occ_final_a: document.getElementById('occ_final_a').value || "-",
+        occ_final_b: document.getElementById('occ_final_b').value || "-",
+        or_final_a: document.getElementById('or_final_a').value || "-",
+        or_final_b: document.getElementById('or_final_b').value || "-",
         nacional_occ: document.getElementById('nacional_occ') ? document.getElementById('nacional_occ').value : "-",
         nacional_or: document.getElementById('nacional_or') ? document.getElementById('nacional_or').value : "-",
         zona_occ: "-", zona_or: "-", campeon: "-", subcampeon: "-"
