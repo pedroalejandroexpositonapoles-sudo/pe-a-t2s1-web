@@ -1,7 +1,8 @@
 // ==========================================
 // CONFIGURACIÓN
 // ==========================================
-const URL_APPS_SCRIPT = "AQUI_PEGA_TU_URL_DE_GOOGLE_ACTUAL"; // <-- PON TU URL AQUÍ
+// URL DE GOOGLE SHEETS YA INTEGRADA
+const URL_APPS_SCRIPT = "https://script.google.com/macros/s/AKfycbwxnY5WZQyGmZjCfmJStJ83nCZxSqiIfLUjMxL1MSNCOY4-BXWVFigE-_-Rpq1bbtwVdg/exec";
 const ETAPA_ACTUAL = 3; 
 
 let datosCalendario = [];
