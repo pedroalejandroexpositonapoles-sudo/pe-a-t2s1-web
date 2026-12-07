@@ -100,61 +100,42 @@
                     </div>
                     <p class="instruction">Escribe cuántas victorias crees que tendrá el ganador y guarda cada etapa.</p>
                     
-                    <!-- ETAPA 2: REPECHAJE (ACTIVA) -->
-                    <div class="stage-container" id="etapa-2">
-                        <div class="round-title" style="background: #f39c12;">Etapa 2: Repechaje</div>
-                        <p class="note-small" style="margin-bottom: 10px;">¡El que gane avanza a la Final de Zona!</p>
+                    <!-- ETAPA 3: FINALES DE ZONA (ACTIVA) -->
+                    <div class="stage-container" id="etapa-3">
+                        <div class="round-title" style="background: #8e44ad;">Etapa 3: Finales de Zona</div>
+                        <p class="note-small" style="margin-bottom: 10px;">¡El que gane se lleva el título de la zona!</p>
                         
                         <div class="round-block">
-                            <div class="round-subtitle">Zona Occidental</div>
+                            <div class="round-subtitle">Final Occidental</div>
                             <div class="match">
                                 <div class="team">
                                     <span class="team-name"><img src="logopinardelrio.jpeg" class="mini-logo"> Pinar del Río</span>
-                                    <input type="number" min="0" max="3" class="victory-input" id="occ_repechaje_a">
+                                    <input type="number" min="0" max="4" class="victory-input" id="occ_final_a">
                                 </div>
                                 <span class="vs">vs</span>
                                 <div class="team">
-                                    <span class="team-name"><img src="logocienfuegos.jpeg" class="mini-logo"> Cienfuegos</span>
-                                    <input type="number" min="0" max="3" class="victory-input" id="occ_repechaje_b">
+                                    <span class="team-name"><img src="logoindustriales.jpeg" class="mini-logo"> Industriales</span>
+                                    <input type="number" min="0" max="4" class="victory-input" id="occ_final_b">
                                 </div>
                             </div>
                         </div>
 
                         <div class="round-block" style="margin-top: 10px;">
-                            <div class="round-subtitle">Zona Oriental</div>
+                            <div class="round-subtitle">Final Oriental</div>
                             <div class="match">
+                                <div class="team">
+                                    <span class="team-name"><img src="logolastunas.jpeg" class="mini-logo"> Las Tunas</span>
+                                    <input type="number" min="0" max="4" class="victory-input" id="or_final_a">
+                                </div>
+                                <span class="vs">vs</span>
                                 <div class="team">
                                     <span class="team-name"><img src="logogranma.jpeg" class="mini-logo"> Granma</span>
-                                    <input type="number" min="0" max="3" class="victory-input" id="or_repechaje_a">
-                                </div>
-                                <span class="vs">vs</span>
-                                <div class="team">
-                                    <span class="team-name"><img src="logoholguin.jpeg" class="mini-logo"> Holguín</span>
-                                    <input type="number" min="0" max="3" class="victory-input" id="or_repechaje_b">
+                                    <input type="number" min="0" max="4" class="victory-input" id="or_final_b">
                                 </div>
                             </div>
                         </div>
                         
-                        <button class="btn btn-accent btn-etapa" onclick="guardarPronosticosPlayoffs()" style="width: 100%; margin-top: 1rem;">Guardar Repechaje</button>
-                    </div>
-
-                    <!-- ETAPA 3: FINALES DE ZONA (BLOQUEADA) -->
-                    <div class="stage-container locked-stage" id="etapa-3">
-                        <div class="round-title" style="background: #8e44ad;">Etapa 3: Finales de Zona</div>
-                        <div class="lock-message">⏳ Se habilitará cuando termine el Repechaje</div>
-                        
-                        <div class="round-block" style="opacity: 0.5;">
-                            <div class="match">
-                                <div class="team"><span class="team-name">Industriales (Occ)</span><input type="number" min="0" max="3" class="victory-input" id="occ_final_a" disabled></div>
-                                <span class="vs">vs</span>
-                                <div class="team"><span class="team-name">Ganador Repechaje (Occ)</span><input type="number" min="0" max="3" class="victory-input" id="occ_final_b" disabled></div>
-                            </div>
-                            <div class="match" style="margin-top: 10px;">
-                                <div class="team"><span class="team-name">Las Tunas (Or)</span><input type="number" min="0" max="3" class="victory-input" id="or_final_a" disabled></div>
-                                <span class="vs">vs</span>
-                                <div class="team"><span class="team-name">Ganador Repechaje (Or)</span><input type="number" min="0" max="3" class="victory-input" id="or_final_b" disabled></div>
-                            </div>
-                        </div>
+                        <button class="btn btn-accent btn-etapa" onclick="guardarPronosticosPlayoffs()" style="width: 100%; margin-top: 1rem;">Guardar Finales de Zona</button>
                     </div>
 
                     <!-- ETAPA 4: GRAN FINAL (BLOQUEADA) -->
@@ -167,6 +148,27 @@
                                 <div class="team"><span class="team-name">Campeón Occ</span><input type="number" min="0" max="4" class="victory-input" id="nacional_occ" disabled></div>
                                 <span class="vs">vs</span>
                                 <div class="team"><span class="team-name">Campeón Or</span><input type="number" min="0" max="4" class="victory-input" id="nacional_or" disabled></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ETAPA 2: REPECHAJE (FINALIZADA) -->
+                    <div class="stage-container locked-stage" id="etapa-2">
+                        <div class="round-title" style="background: #555;">Etapa 2: Repechaje (Finalizada)</div>
+                        <div class="lock-message" style="background: #d4edda; color: #155724; border-color: #c3e6cb;">✅ Etapa finalizada. Los votos ya están cerrados.</div>
+                        
+                        <div class="round-block" style="opacity: 0.6;">
+                            <div class="round-subtitle">Zona Occidental</div>
+                            <div class="match">
+                                <div class="team"><span class="team-name">Pinar del Río</span><input type="number" class="victory-input" id="occ_repechaje_a" disabled></div>
+                                <span class="vs">vs</span>
+                                <div class="team"><span class="team-name">Cienfuegos</span><input type="number" class="victory-input" id="occ_repechaje_b" disabled></div>
+                            </div>
+                            <div class="round-subtitle" style="margin-top: 10px;">Zona Oriental</div>
+                            <div class="match">
+                                <div class="team"><span class="team-name">Granma</span><input type="number" class="victory-input" id="or_repechaje_a" disabled></div>
+                                <span class="vs">vs</span>
+                                <div class="team"><span class="team-name">Holguín</span><input type="number" class="victory-input" id="or_repechaje_b" disabled></div>
                             </div>
                         </div>
                     </div>
