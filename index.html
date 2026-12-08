@@ -218,13 +218,15 @@
                 </div>
             </section>
 
-            <!-- PESTAÑA 3: ZONAS -->
+            <!-- PESTAÑA 3: ZONAS (BLOQUEADA) -->
             <section id="zonas" class="tab-content">
                 <div class="card">
                     <h2>Orden de las Zonas</h2>
-                    <p class="instruction">Arrastra y suelta los equipos para ordenarlos del 1ro al 8vo lugar.</p>
+                    <div class="lock-message" style="background: #f8d7da; color: #721c24; border-color: #f5c6cb; margin-top: 1rem;">
+                        ⛔ La votación de las zonas ha cerrado. ¡Gracias por participar!
+                    </div>
                     
-                    <div class="groups-container">
+                    <div class="groups-container" style="opacity: 0.5; pointer-events: none;">
                         <div class="group-box">
                             <h4>Zona Occidental</h4>
                             <ul class="drag-list" id="zona-occidental"></ul>
@@ -235,7 +237,7 @@
                         </div>
                     </div>
 
-                    <button class="btn btn-accent" onclick="guardarZonas()" style="width: 100%; margin-top: 1.5rem; padding: 15px; font-size: 1.1rem;">Guardar Zonas</button>
+                    <button class="btn btn-accent" style="width: 100%; margin-top: 1.5rem; padding: 15px; font-size: 1.1rem; background-color: #ccc;" disabled>Votación Cerrada</button>
                 </div>
             </section>
 
