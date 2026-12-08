@@ -1,7 +1,6 @@
 // ==========================================
 // CONFIGURACIÓN
 // ==========================================
-// URL DE GOOGLE SHEETS YA INTEGRADA
 const URL_APPS_SCRIPT = "https://script.google.com/macros/s/AKfycbwxnY5WZQyGmZjCfmJStJ83nCZxSqiIfLUjMxL1MSNCOY4-BXWVFigE-_-Rpq1bbtwVdg/exec";
 const ETAPA_ACTUAL = 3; 
 
@@ -220,24 +219,8 @@ function guardarPronosticosPlayoffs() {
 }
 
 function guardarZonas() {
-    const nombre = localStorage.getItem('nombrePenaT2S1');
-    const equipo = localStorage.getItem('equipoPenaT2S1');
-    if (!nombre) { alert("Primero guarda tu nombre en la pestaña de Inicio."); return; }
-
-    const ordenOcc = [...document.querySelectorAll('#zona-occidental li')].map(li => li.textContent).join(" > ");
-    const ordenOr = [...document.querySelectorAll('#zona-oriental li')].map(li => li.textContent).join(" > ");
-
-    const datos = {
-        nombre: nombre, equipo: equipo || "Sin equipo", tipo: "Zonas",
-        occ_1_2: "-", occ_2_vs_1: "-", occ_3_4: "-", occ_4_vs_3: "-",
-        or_1_2: "-", or_2_vs_1: "-", or_3_4: "-", or_4_vs_3: "-",
-        occ_repechaje_a: "-", occ_repechaje_b: "-", or_repechaje_a: "-", or_repechaje_b: "-",
-        occ_final_a: "-", occ_final_b: "-", or_final_a: "-", or_final_b: "-",
-        nacional_occ: "-", nacional_or: "-",
-        zona_occ: ordenOcc, zona_or: ordenOr,
-        campeon: "-", subcampeon: "-"
-    };
-    enviarAGoogle(datos);
+    // Bloqueo de seguridad para que no se pueda votar zonas
+    return alert("La votación de las zonas ha cerrado.");
 }
 
 function guardarBonus() {
