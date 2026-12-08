@@ -18,7 +18,7 @@ const diccionarioLogos = {
     "Cienfuegos": "logocienfuegos.jpeg", "Villa Clara": "logovillaclara.jpeg",
     "Sancti Spíritus": "logosanctispiritus.jpeg", "Ciego de Ávila": "logociegodeavila.jpeg",
     "Camagüey": "logocamaguey.jpeg", "Las Tunas": "logolastunas.jpeg",
-    "Holguín": "logoholguin.jpeg", "Granma": "logogranma.jpeg",
+    "Holguín": "logohuiglin.jpeg", "Granma": "logogranma.jpeg",
     "Guantánamo": "logoguantanamo.jpeg", "Santiago de Cuba": "logosantiagodecuba.jpeg"
 };
 
@@ -41,10 +41,15 @@ window.onload = function() {
         if (equipoGuardado) document.getElementById('equipoFavorito').value = equipoGuardado;
     }
     
+    // Carga inmediata desde la memoria (Caché)
+    cargarDatosDesdeCache();
+    
     recuperarBorrador();
     renderizarZonas();
-    cargarDatosEnVivo();
     gestionarEtapas();
+    
+    // Búsqueda en segundo plano de datos nuevos
+    cargarDatosEnVivo();
 
     const btnGuardar = document.getElementById('btnGuardarPerfil');
     if (btnGuardar) btnGuardar.addEventListener('click', guardarPerfil);
@@ -53,6 +58,19 @@ window.onload = function() {
         input.addEventListener('input', guardarBorrador);
     });
 };
+
+// --- NUEVA FUNCIÓN: CARGAR DESDE LA MEMORIA DEL TELÉFONO (VELOCIDAD) ---
+function cargarDatosDesdeCache() {
+    const cache = localStorage.getItem('cacheDatosPena');
+    if (cache) {
+        try {
+            const data = JSON.parse(cache);
+            procesarDatosEnPantalla(data);
+        } catch(e) {
+            console.log("No hay caché válida");
+        }
+    }
+}
 
 function cambiarDia(direccion, zona) {
     const partidosZona = datosCalendario.filter(p => p.Zona === zona);
@@ -219,7 +237,6 @@ function guardarPronosticosPlayoffs() {
 }
 
 function guardarZonas() {
-    // Bloqueo de seguridad para que no se pueda votar zonas
     return alert("La votación de las zonas ha cerrado.");
 }
 
@@ -292,78 +309,88 @@ function getDragAfterElement(container, y) {
     }, { offset: Number.NEGATIVE_INFINITY }).element;
 }
 
+// --- NUEVA FUNCIÓN: PROCESAR Y GUARDAR EN CACHÉ ---
+function procesarDatosEnPantalla(data) {
+    datosCalendario = data.calendario || [];
+    if (datosCalendario.length > 0) {
+        const occ = datosCalendario.filter(p => p.Zona === 'Occidente');
+        const or = datosCalendario.filter(p => p.Zona === 'Oriente');
+        
+        if (occ.length > 0) {
+            indiceOcc = occ.length - 1;
+            dibujarMarcador(occ[indiceOcc], 'Occidente');
+        }
+        if (or.length > 0) {
+            indiceOr = or.length - 1;
+            dibujarMarcador(or[indiceOr], 'Oriente');
+        }
+    }
+
+    const contenedorNoticias = document.getElementById('contenedorNoticias');
+    const listaNoticias = data.noticias || [];
+    if (listaNoticias.length === 0) {
+        contenedorNoticias.innerHTML = '<p style="color: #666; font-style: italic;">No hay noticias.</p>';
+    } else {
+        contenedorNoticias.innerHTML = '';
+        listaNoticias.reverse().forEach(noticia => {
+            contenedorNoticias.innerHTML += `
+                <div style="background: #f9f9f9; border-left: 4px solid var(--rojo-vibrante); padding: 10px; margin-bottom: 10px; border-radius: 4px;">
+                    <small style="color: #888;">${noticia.Fecha || ''}</small>
+                    <h4 style="color: var(--azul-oscuro); margin: 5px 0;">${noticia.Titulo || 'Sin título'}</h4>
+                    <p style="margin: 0; font-size: 0.9rem;">${noticia.Mensaje || ''}</p>
+                </div>
+            `;
+        });
+    }
+
+    const tbody = document.getElementById('leaderboard-body');
+    const usuariosReales = data.tabla.filter(user => user.Nombre && user.Nombre !== "");
+    if (usuariosReales.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="7" style="text-align: center;">Sin puntuaciones.</td></tr>';
+        return;
+    }
+    usuariosReales.sort((a, b) => (parseFloat(b.Puntos) || 0) - (parseFloat(a.Puntos) || 0));
+    tbody.innerHTML = '';
+    const nombreActual = localStorage.getItem('nombrePenaT2S1');
+    usuariosReales.forEach((user, index) => {
+        const tr = document.createElement('tr');
+        if (user.Nombre === nombreActual) {
+            tr.style.backgroundColor = "#eef2f5";
+            tr.style.fontWeight = "bold";
+        }
+        let medalla = (index + 1) + "°";
+        if (index === 0) medalla = "🥇";
+        if (index === 1) medalla = "🥈";
+        if (index === 2) medalla = "🥉";
+
+        tr.innerHTML = `
+            <td style="font-size: 1.2rem; text-align: center;">${medalla}</td>
+            <td>${user.Nombre} ${user.Nombre === nombreActual ? '(Tú)' : ''}</td>
+            <td>${user.Equipo || '-'}</td>
+            <td>${user.PJ || 0}</td>
+            <td>${user.Ganadores || 0}</td>
+            <td>${user.Exactos || 0}</td>
+            <td style="color: var(--rojo-vibrante); font-weight: bold; font-size: 1.1rem;"><strong>${user.Puntos || 0}</strong></td>
+        `;
+        tbody.appendChild(tr);
+    });
+}
+
+// --- NUEVA FUNCIÓN: BUSCAR DATOS NUEVOS ---
 function cargarDatosEnVivo() {
     if (URL_APPS_SCRIPT === "AQUI_PEGA_TU_URL_DE_GOOGLE_ACTUAL") return;
 
     fetch(URL_APPS_SCRIPT)
     .then(response => response.json())
     .then(data => {
-        datosCalendario = data.calendario || [];
-        if (datosCalendario.length > 0) {
-            const occ = datosCalendario.filter(p => p.Zona === 'Occidente');
-            const or = datosCalendario.filter(p => p.Zona === 'Oriente');
-            
-            if (occ.length > 0) {
-                indiceOcc = occ.length - 1;
-                dibujarMarcador(occ[indiceOcc], 'Occidente');
-            }
-            if (or.length > 0) {
-                indiceOr = or.length - 1;
-                dibujarMarcador(or[indiceOr], 'Oriente');
-            }
-        }
-
-        const contenedorNoticias = document.getElementById('contenedorNoticias');
-        const listaNoticias = data.noticias || [];
-        if (listaNoticias.length === 0) {
-            contenedorNoticias.innerHTML = '<p style="color: #666; font-style: italic;">No hay noticias.</p>';
-        } else {
-            contenedorNoticias.innerHTML = '';
-            listaNoticias.reverse().forEach(noticia => {
-                contenedorNoticias.innerHTML += `
-                    <div style="background: #f9f9f9; border-left: 4px solid var(--rojo-vibrante); padding: 10px; margin-bottom: 10px; border-radius: 4px;">
-                        <small style="color: #888;">${noticia.Fecha || ''}</small>
-                        <h4 style="color: var(--azul-oscuro); margin: 5px 0;">${noticia.Titulo || 'Sin título'}</h4>
-                        <p style="margin: 0; font-size: 0.9rem;">${noticia.Mensaje || ''}</p>
-                    </div>
-                `;
-            });
-        }
-
-        const tbody = document.getElementById('leaderboard-body');
-        const usuariosReales = data.tabla.filter(user => user.Nombre && user.Nombre !== "");
-        if (usuariosReales.length === 0) {
-            tbody.innerHTML = '<tr><td colspan="7" style="text-align: center;">Sin puntuaciones.</td></tr>';
-            return;
-        }
-        usuariosReales.sort((a, b) => (parseFloat(b.Puntos) || 0) - (parseFloat(a.Puntos) || 0));
-        tbody.innerHTML = '';
-        const nombreActual = localStorage.getItem('nombrePenaT2S1');
-        usuariosReales.forEach((user, index) => {
-            const tr = document.createElement('tr');
-            if (user.Nombre === nombreActual) {
-                tr.style.backgroundColor = "#eef2f5";
-                tr.style.fontWeight = "bold";
-            }
-            let medalla = (index + 1) + "°";
-            if (index === 0) medalla = "🥇";
-            if (index === 1) medalla = "🥈";
-            if (index === 2) medalla = "🥉";
-
-            tr.innerHTML = `
-                <td style="font-size: 1.2rem; text-align: center;">${medalla}</td>
-                <td>${user.Nombre} ${user.Nombre === nombreActual ? '(Tú)' : ''}</td>
-                <td>${user.Equipo || '-'}</td>
-                <td>${user.PJ || 0}</td>
-                <td>${user.Ganadores || 0}</td>
-                <td>${user.Exactos || 0}</td>
-                <td style="color: var(--rojo-vibrante); font-weight: bold; font-size: 1.1rem;"><strong>${user.Puntos || 0}</strong></td>
-            `;
-            tbody.appendChild(tr);
-        });
+        // Guardamos los datos en la memoria del teléfono para la próxima vez
+        localStorage.setItem('cacheDatosPena', JSON.stringify(data));
+        
+        // Actualizamos la pantalla con los datos frescos
+        procesarDatosEnPantalla(data);
     })
     .catch(error => {
         console.error("Error al cargar datos:", error);
-        document.getElementById('contenedorNoticias').innerHTML = '<p style="color: red;">Error al cargar datos.</p>';
+        // Si falla el internet, los datos viejos de la caché se quedan en pantalla
     });
 }
