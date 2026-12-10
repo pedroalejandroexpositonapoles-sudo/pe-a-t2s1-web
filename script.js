@@ -41,14 +41,10 @@ window.onload = function() {
         if (equipoGuardado) document.getElementById('equipoFavorito').value = equipoGuardado;
     }
     
-    // Carga inmediata desde la memoria (Caché)
     cargarDatosDesdeCache();
-    
     recuperarBorrador();
     renderizarZonas();
     gestionarEtapas();
-    
-    // Búsqueda en segundo plano de datos nuevos
     cargarDatosEnVivo();
 
     const btnGuardar = document.getElementById('btnGuardarPerfil');
@@ -59,7 +55,20 @@ window.onload = function() {
     });
 };
 
-// --- NUEVA FUNCIÓN: CARGAR DESDE LA MEMORIA DEL TELÉFONO (VELOCIDAD) ---
+// --- NUEVA FUNCIÓN: INVITAR AMIGOS ---
+function invitarAmigos() {
+    const enlaceApp = "https://pe-a-t2s1-web.pedroalejandroexpositonapoles.workers.dev"; 
+    const mensaje = `¡Únete a la App oficial de la Peña T2S1! ⚾🔥 Haz tus pronósticos de los playoffs y compite por el primer lugar. Entra aquí: ${enlaceApp}`;
+    
+    window.open(`https://wa.me/?text=${encodeURIComponent(mensaje)}`, '_blank');
+}
+
+// --- NUEVA FUNCIÓN: COMPARTIR POSICIÓN ---
+function compartirPosicion(nombre, puntos, posicion) {
+    const mensaje = `¡Voy en la posición ${posicion} del Ranking de la Peña T2S1 con ${puntos} puntos! 🏆⚾ ¿Me puedes alcanzar?`;
+    window.open(`https://wa.me/?text=${encodeURIComponent(mensaje)}`, '_blank');
+}
+
 function cargarDatosDesdeCache() {
     const cache = localStorage.getItem('cacheDatosPena');
     if (cache) {
@@ -309,7 +318,6 @@ function getDragAfterElement(container, y) {
     }, { offset: Number.NEGATIVE_INFINITY }).element;
 }
 
-// --- NUEVA FUNCIÓN: PROCESAR Y GUARDAR EN CACHÉ ---
 function procesarDatosEnPantalla(data) {
     datosCalendario = data.calendario || [];
     if (datosCalendario.length > 0) {
@@ -352,12 +360,25 @@ function procesarDatosEnPantalla(data) {
     usuariosReales.sort((a, b) => (parseFloat(b.Puntos) || 0) - (parseFloat(a.Puntos) || 0));
     tbody.innerHTML = '';
     const nombreActual = localStorage.getItem('nombrePenaT2S1');
+    
     usuariosReales.forEach((user, index) => {
         const tr = document.createElement('tr');
+        
+        let celdaNombreHTML = user.Nombre;
+        
         if (user.Nombre === nombreActual) {
             tr.style.backgroundColor = "#eef2f5";
             tr.style.fontWeight = "bold";
+            
+            celdaNombreHTML = `
+                ${user.Nombre} (Tú)
+                <button onclick="compartirPosicion('${user.Nombre}', ${user.Puntos || 0}, ${index + 1})" 
+                    style="background: #25D366; color: white; border: none; border-radius: 4px; padding: 4px 8px; font-size: 0.7rem; margin-left: 5px; cursor: pointer; font-weight: normal;">
+                    Compartir
+                </button>
+            `;
         }
+
         let medalla = (index + 1) + "°";
         if (index === 0) medalla = "🥇";
         if (index === 1) medalla = "🥈";
@@ -365,7 +386,7 @@ function procesarDatosEnPantalla(data) {
 
         tr.innerHTML = `
             <td style="font-size: 1.2rem; text-align: center;">${medalla}</td>
-            <td>${user.Nombre} ${user.Nombre === nombreActual ? '(Tú)' : ''}</td>
+            <td>${celdaNombreHTML}</td>
             <td>${user.Equipo || '-'}</td>
             <td>${user.PJ || 0}</td>
             <td>${user.Ganadores || 0}</td>
@@ -376,21 +397,94 @@ function procesarDatosEnPantalla(data) {
     });
 }
 
-// --- NUEVA FUNCIÓN: BUSCAR DATOS NUEVOS ---
 function cargarDatosEnVivo() {
     if (URL_APPS_SCRIPT === "AQUI_PEGA_TU_URL_DE_GOOGLE_ACTUAL") return;
 
     fetch(URL_APPS_SCRIPT)
     .then(response => response.json())
     .then(data => {
-        // Guardamos los datos en la memoria del teléfono para la próxima vez
         localStorage.setItem('cacheDatosPena', JSON.stringify(data));
-        
-        // Actualizamos la pantalla con los datos frescos
         procesarDatosEnPantalla(data);
     })
     .catch(error => {
         console.error("Error al cargar datos:", error);
-        // Si falla el internet, los datos viejos de la caché se quedan en pantalla
     });
+}
+
+function cargarMisPredicciones() {
+    const nombreActual = localStorage.getItem('nombrePenaT2S1');
+    const contenedor = document.getElementById('contenedorMisPredicciones');
+
+    if (!nombreActual) {
+        contenedor.innerHTML = '<p style="text-align: center; color: red;">Debes guardar tu nombre en la pestaña de Inicio para ver tu historial.</p>';
+        return;
+    }
+
+    contenedor.innerHTML = '<p style="text-align: center; color: #666;">Buscando tus predicciones...</p>';
+
+    const cache = localStorage.getItem('cacheDatosPena');
+    let data = null;
+
+    if (cache) {
+        try { data = JSON.parse(cache); } catch(e) {}
+    }
+
+    if (data && data.tabla) {
+        mostrarHistorial(data.tabla, nombreActual, contenedor);
+    } else {
+        fetch(URL_APPS_SCRIPT)
+        .then(response => response.json())
+        .then(nuevosDatos => {
+            localStorage.setItem('cacheDatosPena', JSON.stringify(nuevosDatos));
+            mostrarHistorial(nuevosDatos.tabla, nombreActual, contenedor);
+        })
+        .catch(error => {
+            contenedor.innerHTML = '<p style="text-align: center; color: red;">Error de conexión al cargar el historial.</p>';
+        });
+    }
+}
+
+function mostrarHistorial(tabla, nombreUsuario, contenedor) {
+    const misFilas = tabla.filter(fila => fila.Nombre === nombreUsuario);
+
+    if (misFilas.length === 0) {
+        contenedor.innerHTML = '<p style="text-align: center; color: #666;">Aún no has enviado ninguna predicción.</p>';
+        return;
+    }
+
+    let html = '<div style="display: flex; flex-direction: column; gap: 10px;">';
+    
+    misFilas.reverse().forEach(fila => {
+        html += `
+            <div style="background: #f9f9f9; border-left: 4px solid var(--azul-oscuro); padding: 15px; border-radius: 8px; border: 1px solid var(--borde);">
+                <h4 style="color: var(--azul-oscuro); margin-top: 0; margin-bottom: 10px; border-bottom: 1px solid #ddd; padding-bottom: 5px;">
+                    ${fila.Tipo || 'Predicción'}
+                </h4>
+                <p style="margin: 5px 0; font-size: 0.9rem;"><strong>Fecha:</strong> ${fila.Fecha || 'Sin fecha'}</p>
+        `;
+
+        if (fila.Tipo === 'Playoffs') {
+            html += `
+                <p style="margin: 5px 0; font-size: 0.9rem;"><strong>CF Occ:</strong> ${fila.Occ_1_2 || '-'} | <strong>CF Or:</strong> ${fila.Or_1_2 || '-'}</p>
+                <p style="margin: 5px 0; font-size: 0.9rem;"><strong>Repe Occ:</strong> ${fila.Occ_Repechaje_A || '-'} | <strong>Repe Or:</strong> ${fila.Or_Repechaje_A || '-'}</p>
+                <p style="margin: 5px 0; font-size: 0.9rem;"><strong>Final Occ:</strong> ${fila.Occ_Final_A || '-'} - ${fila.Occ_Final_B || '-'}</p>
+                <p style="margin: 5px 0; font-size: 0.9rem;"><strong>Final Or:</strong> ${fila.Or_Final_A || '-'} - ${fila.Or_Final_B || '-'}</p>
+            `;
+        } else if (fila.Tipo === 'Zonas') {
+            html += `
+                <p style="margin: 5px 0; font-size: 0.9rem;"><strong>Occidente:</strong> ${fila.Zona_Occ || '-'}</p>
+                <p style="margin: 5px 0; font-size: 0.9rem;"><strong>Oriente:</strong> ${fila.Zona_Or || '-'}</p>
+            `;
+        } else if (fila.Tipo === 'Bonus') {
+            html += `
+                <p style="margin: 5px 0; font-size: 0.9rem;"><strong>Campeón:</strong> ${fila.Campeon || '-'}</p>
+                <p style="margin: 5px 0; font-size: 0.9rem;"><strong>Subcampeón:</strong> ${fila.Subcampeon || '-'}</p>
+            `;
+        }
+
+        html += `</div>`;
+    });
+
+    html += '</div>';
+    contenedor.innerHTML = html;
 }
