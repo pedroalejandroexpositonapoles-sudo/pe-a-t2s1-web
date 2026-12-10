@@ -29,11 +29,11 @@
         <button class="nav-btn" onclick="cambiarPestana('bonus', this)">Bonus</button>
         <button class="nav-btn" onclick="cambiarPestana('tabla', this)">Tabla</button>
         <button class="nav-btn" onclick="cambiarPestana('historial', this)">Historial</button>
+        <button class="nav-btn" onclick="cambiarPestana('mis-predicciones', this); cargarMisPredicciones();">Mis Predicciones</button>
     </nav>
 
     <div class="layout-grid">
         
-        <!-- COLUMNA IZQUIERDA: MARCADOR OCCIDENTE -->
         <aside class="sidebar left-sidebar">
             <h3>Occidente</h3>
             <div class="live-score-widget">
@@ -47,7 +47,6 @@
 
         <main class="main-content">
             
-            <!-- PESTAÑA 1: INICIO -->
             <section id="inicio" class="tab-content active">
                 <div class="card">
                     <h2>Bienvenido a la Peña</h2>
@@ -79,6 +78,8 @@
                         </select>
                         
                         <button class="btn btn-primary" id="btnGuardarPerfil" style="margin-top: 15px;">Guardar Perfil</button>
+                        <!-- NUEVO BOTÓN DE INVITAR -->
+                        <button class="btn" onclick="invitarAmigos()" style="margin-top: 10px; background-color: #25D366; color: white;">Invitar Amigos por WhatsApp</button>
                     </div>
                     <p id="saludo" class="highlight-text"></p>
                 </div>
@@ -91,7 +92,6 @@
                 </div>
             </section>
 
-            <!-- PESTAÑA 2: PLAYOFFS -->
             <section id="playoffs" class="tab-content">
                 <div class="card">
                     <div class="card-header">
@@ -100,7 +100,6 @@
                     </div>
                     <p class="instruction">Escribe cuántas victorias crees que tendrá el ganador y guarda cada etapa.</p>
                     
-                    <!-- ETAPA 3: FINALES DE ZONA (ACTIVA) -->
                     <div class="stage-container" id="etapa-3">
                         <div class="round-title" style="background: #8e44ad;">Etapa 3: Finales de Zona</div>
                         <p class="note-small" style="margin-bottom: 10px;">¡El que gane se lleva el título de la zona!</p>
@@ -135,7 +134,6 @@
                             </div>
                         </div>
 
-                        <!-- INCENTIVO ESPECIAL -->
                         <div style="background: #fff3cd; border: 2px solid #ffc107; border-radius: 8px; padding: 1rem; margin-top: 1rem; text-align: center;">
                             <h4 style="color: #856404; margin-bottom: 0.5rem;">🔥 ¡BONUS ESPECIAL! 🔥</h4>
                             <p style="font-size: 0.9rem; color: #856404; margin: 0;">
@@ -146,7 +144,6 @@
                         <button class="btn btn-accent btn-etapa" onclick="guardarPronosticosPlayoffs()" style="width: 100%; margin-top: 1rem;">Guardar Finales de Zona</button>
                     </div>
 
-                    <!-- ETAPA 4: GRAN FINAL (BLOQUEADA) -->
                     <div class="stage-container locked-stage" id="etapa-4">
                         <div class="round-title" style="background: var(--rojo-vibrante);">Etapa 4: Gran Final Nacional (A ganar 4)</div>
                         <div class="lock-message">⏳ Se habilitará cuando termine la Etapa 3</div>
@@ -160,7 +157,6 @@
                         </div>
                     </div>
 
-                    <!-- ETAPA 2: REPECHAJE (FINALIZADA) -->
                     <div class="stage-container locked-stage" id="etapa-2">
                         <div class="round-title" style="background: #555;">Etapa 2: Repechaje (Finalizada)</div>
                         <div class="lock-message" style="background: #d4edda; color: #155724; border-color: #c3e6cb;">✅ Etapa finalizada. Los votos ya están cerrados.</div>
@@ -181,7 +177,6 @@
                         </div>
                     </div>
 
-                    <!-- ETAPA 1: CUARTOS (FINALIZADA) -->
                     <div class="stage-container locked-stage" id="etapa-1">
                         <div class="round-title" style="background: #555;">Etapa 1: Cuartos de Final (Finalizada)</div>
                         <div class="lock-message" style="background: #d4edda; color: #155724; border-color: #c3e6cb;">✅ Etapa finalizada. Los votos ya están cerrados.</div>
@@ -218,7 +213,6 @@
                 </div>
             </section>
 
-            <!-- PESTAÑA 3: ZONAS (BLOQUEADA) -->
             <section id="zonas" class="tab-content">
                 <div class="card">
                     <h2>Orden de las Zonas</h2>
@@ -241,7 +235,6 @@
                 </div>
             </section>
 
-            <!-- PESTAÑA 4: BONUS -->
             <section id="bonus" class="tab-content">
                 <div class="card">
                     <div class="card-header">
@@ -301,7 +294,6 @@
                 </div>
             </section>
 
-            <!-- PESTAÑA 5: TABLA -->
             <section id="tabla" class="tab-content">
                 <div class="card">
                     <div class="card-header">
@@ -331,7 +323,6 @@
                 </div>
             </section>
 
-            <!-- PESTAÑA 6: HISTORIAL -->
             <section id="historial" class="tab-content">
                 <div class="card">
                     <h2>Historial de Torneos</h2>
@@ -339,9 +330,21 @@
                 </div>
             </section>
 
+            <section id="mis-predicciones" class="tab-content">
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Mis Predicciones</h2>
+                        <span class="badge">Historial Personal</span>
+                    </div>
+                    <p class="instruction">Aquí puedes ver todas las predicciones que has enviado a lo largo de la postemporada.</p>
+                    <div id="contenedorMisPredicciones">
+                        <p style="text-align: center; color: #666;">Cargando tus predicciones...</p>
+                    </div>
+                </div>
+            </section>
+
         </main>
 
-        <!-- COLUMNA DERECHA: MARCADOR ORIENTE -->
         <aside class="sidebar right-sidebar">
             <h3>Oriente</h3>
             <div class="live-score-widget">
@@ -361,7 +364,6 @@
 
     <script src="script.js"></script>
     
-    <!-- REGISTRO DEL SERVICE WORKER CON RUTA ABSOLUTA -->
     <script>
       if ('serviceWorker' in navigator) {
         window.addEventListener('load', () => {
