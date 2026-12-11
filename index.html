@@ -78,7 +78,6 @@
                         </select>
                         
                         <button class="btn btn-primary" id="btnGuardarPerfil" style="margin-top: 15px;">Guardar Perfil</button>
-                        <!-- NUEVO BOTÓN DE INVITAR -->
                         <button class="btn" onclick="invitarAmigos()" style="margin-top: 10px; background-color: #25D366; color: white;">Invitar Amigos por WhatsApp</button>
                     </div>
                     <p id="saludo" class="highlight-text"></p>
@@ -100,63 +99,50 @@
                     </div>
                     <p class="instruction">Escribe cuántas victorias crees que tendrá el ganador y guarda cada etapa.</p>
                     
-                    <div class="stage-container" id="etapa-3">
-                        <div class="round-title" style="background: #8e44ad;">Etapa 3: Finales de Zona</div>
-                        <p class="note-small" style="margin-bottom: 10px;">¡El que gane se lleva el título de la zona!</p>
+                    <!-- ETAPA 4: GRAN FINAL (ACTIVA Y ARRIBA) -->
+                    <div class="stage-container" id="etapa-4">
+                        <div class="round-title" style="background: var(--rojo-vibrante);">Etapa 4: Gran Final Nacional (A ganar 4)</div>
+                        <p class="note-small" style="margin-bottom: 10px;">¡El choque de campeones! Industriales vs Las Tunas.</p>
                         
-                        <div class="round-block">
-                            <div class="round-subtitle">Final Occidental</div>
+                        <div class="round-block" style="border: 2px solid var(--rojo-vibrante);">
                             <div class="match">
-                                <div class="team">
-                                    <span class="team-name"><img src="logopinardelrio.jpeg" class="mini-logo"> Pinar del Río</span>
-                                    <input type="number" min="0" max="4" class="victory-input" id="occ_final_a">
-                                </div>
-                                <span class="vs">vs</span>
                                 <div class="team">
                                     <span class="team-name"><img src="logoindustriales.jpeg" class="mini-logo"> Industriales</span>
-                                    <input type="number" min="0" max="4" class="victory-input" id="occ_final_b">
+                                    <input type="number" min="0" max="4" class="victory-input" id="nacional_occ">
                                 </div>
-                            </div>
-                        </div>
-
-                        <div class="round-block" style="margin-top: 10px;">
-                            <div class="round-subtitle">Final Oriental</div>
-                            <div class="match">
+                                <span class="vs">vs</span>
                                 <div class="team">
                                     <span class="team-name"><img src="logolastunas.jpeg" class="mini-logo"> Las Tunas</span>
-                                    <input type="number" min="0" max="4" class="victory-input" id="or_final_a">
-                                </div>
-                                <span class="vs">vs</span>
-                                <div class="team">
-                                    <span class="team-name"><img src="logogranma.jpeg" class="mini-logo"> Granma</span>
-                                    <input type="number" min="0" max="4" class="victory-input" id="or_final_b">
+                                    <input type="number" min="0" max="4" class="victory-input" id="nacional_or">
                                 </div>
                             </div>
                         </div>
-
-                        <div style="background: #fff3cd; border: 2px solid #ffc107; border-radius: 8px; padding: 1rem; margin-top: 1rem; text-align: center;">
-                            <h4 style="color: #856404; margin-bottom: 0.5rem;">🔥 ¡BONUS ESPECIAL! 🔥</h4>
-                            <p style="font-size: 0.9rem; color: #856404; margin: 0;">
-                                El que acierte <strong>los dos duelos de semifinales</strong> (incluyendo el resultado exacto, no solo el ganador) tendrá, además de los 6 puntos por regla, <strong>un bonus de 5 puntos extra.</strong>
-                            </p>
-                        </div>
                         
-                        <button class="btn btn-accent btn-etapa" onclick="guardarPronosticosPlayoffs()" style="width: 100%; margin-top: 1rem;">Guardar Finales de Zona</button>
+                        <button class="btn btn-accent btn-etapa" onclick="guardarPronosticosPlayoffs()" style="width: 100%; margin-top: 1rem;">Guardar Gran Final</button>
                     </div>
 
-                    <div class="stage-container locked-stage" id="etapa-4">
-                        <div class="round-title" style="background: var(--rojo-vibrante);">Etapa 4: Gran Final Nacional (A ganar 4)</div>
-                        <div class="lock-message">⏳ Se habilitará cuando termine la Etapa 3</div>
+                    <!-- ETAPA 3: FINALES DE ZONA (FINALIZADA) -->
+                    <div class="stage-container locked-stage" id="etapa-3">
+                        <div class="round-title" style="background: #555;">Etapa 3: Finales de Zona (Finalizada)</div>
+                        <div class="lock-message" style="background: #d4edda; color: #155724; border-color: #c3e6cb;">✅ Etapa finalizada. Los votos ya están cerrados.</div>
                         
-                        <div class="round-block" style="opacity: 0.5; border: 2px solid var(--rojo-vibrante);">
-                            <div class="match" style="border:none; background: transparent;">
-                                <div class="team"><span class="team-name">Campeón Occ</span><input type="number" min="0" max="4" class="victory-input" id="nacional_occ" disabled></div>
+                        <div class="round-block" style="opacity: 0.6;">
+                            <div class="round-subtitle">Final Occidental (Industriales 2-0 Pinar)</div>
+                            <div class="match">
+                                <div class="team"><span class="team-name">Pinar del Río</span><input type="number" class="victory-input" id="occ_final_a" disabled></div>
                                 <span class="vs">vs</span>
-                                <div class="team"><span class="team-name">Campeón Or</span><input type="number" min="0" max="4" class="victory-input" id="nacional_or" disabled></div>
+                                <div class="team"><span class="team-name">Industriales</span><input type="number" class="victory-input" id="occ_final_b" disabled></div>
+                            </div>
+                            <div class="round-subtitle" style="margin-top: 10px;">Final Oriental (Las Tunas 2-0 Granma)</div>
+                            <div class="match">
+                                <div class="team"><span class="team-name">Las Tunas</span><input type="number" class="victory-input" id="or_final_a" disabled></div>
+                                <span class="vs">vs</span>
+                                <div class="team"><span class="team-name">Granma</span><input type="number" class="victory-input" id="or_final_b" disabled></div>
                             </div>
                         </div>
                     </div>
 
+                    <!-- ETAPA 2: REPECHAJE (FINALIZADA) -->
                     <div class="stage-container locked-stage" id="etapa-2">
                         <div class="round-title" style="background: #555;">Etapa 2: Repechaje (Finalizada)</div>
                         <div class="lock-message" style="background: #d4edda; color: #155724; border-color: #c3e6cb;">✅ Etapa finalizada. Los votos ya están cerrados.</div>
@@ -177,6 +163,7 @@
                         </div>
                     </div>
 
+                    <!-- ETAPA 1: CUARTOS (FINALIZADA) -->
                     <div class="stage-container locked-stage" id="etapa-1">
                         <div class="round-title" style="background: #555;">Etapa 1: Cuartos de Final (Finalizada)</div>
                         <div class="lock-message" style="background: #d4edda; color: #155724; border-color: #c3e6cb;">✅ Etapa finalizada. Los votos ya están cerrados.</div>
